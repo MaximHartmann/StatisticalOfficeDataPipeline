@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.5.0/schema.json",
+  "name": "themen",
+  "displayName": "Themen",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "bar_t_ranking",
+      "target": "tbl_thema",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_t_ranking",
+      "target": "line_t_zeit",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_t_ranking",
+      "target": "card_t_land",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_t_ranking",
+      "target": "card_t_de",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bar_t_ranking",
+      "target": "card_t_rang",
+      "type": "NoFilter"
+    }
+  ]
+}

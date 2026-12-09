@@ -1,0 +1,21 @@
+table dim_year
+	lineageTag: b271dc04-3b7d-460d-b13c-840c271fbd9d
+
+	column year
+		dataType: int64
+		lineageTag: 81f4ef79-b57f-48ae-be88-9447299ac37d
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Jahre = {2000 .. Date.Year(DateTime.LocalNow())},
+				    Tabelle = Table.FromList(Jahre, Splitter.SplitByNothing(), type table [year = Int64.Type])
+				in
+				    Tabelle
+
+	annotation PBI_ResultType = Table

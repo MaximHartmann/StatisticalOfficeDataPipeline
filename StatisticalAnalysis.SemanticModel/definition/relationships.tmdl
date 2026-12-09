@@ -1,0 +1,35 @@
+relationship 3b172676-d6ab-4bf6-b799-6d1b02d94396
+	fromColumn: kpi_state_year.state_code
+	toColumn: dim_state.state_code
+
+relationship 7d4fe67d-0003-4899-95e5-2254bda38ef2
+	fromColumn: kpi_state_year.year
+	toColumn: dim_year.year
+
+relationship 1cce066a-505f-4c82-b630-d903a4146c80
+	fromColumn: kpi_long.state_code
+	toColumn: dim_state.state_code
+
+relationship 6c0421bc-72f8-451c-922f-6e77f69857d8
+	fromColumn: kpi_long.kpi_key
+	toColumn: dim_kpi.kpi_key
+
+relationship e757134f-a522-4a47-bb07-1dd2688a204d
+	fromColumn: kpi_long.year
+	toColumn: dim_year.year
+
+relationship 733c1037-1223-4a69-b739-80b86b7a5ef6
+	fromColumn: age_distribution.year
+	toColumn: dim_year.year
+
+relationship eba5c67c-35bc-4e55-b966-6782c7d24ebb
+	fromColumn: state_scorecard.kpi_key
+	toColumn: dim_kpi.kpi_key
+
+relationship d5ddd72b-be05-402f-a65a-5c67eb3486ce
+	fromColumn: gender_kpi.state_code
+	toColumn: dim_state.state_code
+
+relationship b110c6d8-5001-479b-805b-f4f03acf3cbc
+	fromColumn: gender_kpi.year
+	toColumn: dim_year.year

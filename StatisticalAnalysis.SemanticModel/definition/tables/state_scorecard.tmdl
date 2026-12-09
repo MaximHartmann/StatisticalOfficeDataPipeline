@@ -1,0 +1,179 @@
+table state_scorecard
+	lineageTag: 5d96238c-1968-4831-a8a9-0aca9cc32172
+
+	column state_code
+		dataType: string
+		lineageTag: 75c436ed-7bb6-483c-a8e1-b38b78724cf4
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: a2a4d10e-2407-4c4b-8b64-21691b4e9be0
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 59c638b0-5819-48c0-b9dc-f9fd4add8982
+		summarizeBy: none
+		sourceColumn: sort_order
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c29c7c4d-f251-4667-8b82-007f8996c9d3
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column kpi_key
+		dataType: string
+		lineageTag: a85ab250-b13d-4818-b06d-83959aacb573
+		summarizeBy: none
+		sourceColumn: kpi_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column kpi_label
+		dataType: string
+		lineageTag: 5ab3be67-21cf-429b-b859-4d10fa41ae36
+		summarizeBy: none
+		sourceColumn: kpi_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: 56d76cc0-c274-4c47-a71b-29c05e6a9f00
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column format_string
+		dataType: string
+		lineageTag: e131dbf8-6278-470a-8fd4-b8088dd67ab1
+		summarizeBy: none
+		sourceColumn: format_string
+
+		annotation SummarizationSetBy = Automatic
+
+	column higher_is_better
+		dataType: boolean
+		lineageTag: bb0cc1a5-5234-4c37-893f-369f0af23f1f
+		summarizeBy: none
+		sourceColumn: higher_is_better
+
+		annotation SummarizationSetBy = Automatic
+
+	column latest_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7946a763-60c4-4093-83a0-11f126da3273
+		summarizeBy: none
+		sourceColumn: latest_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dd525a74-c310-4c7e-b74f-2696ff97dbe0
+		summarizeBy: none
+		sourceColumn: state_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column germany_value
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 5358b314-031a-469c-8289-523c56bea85f
+		summarizeBy: none
+		sourceColumn: germany_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column diff_to_germany
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 60977f07-b633-4833-a2f1-9826dceeacf1
+		summarizeBy: none
+		sourceColumn: diff_to_germany
+
+		annotation SummarizationSetBy = Automatic
+
+	column index_germany_100
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d7b79354-00bd-47fd-bec3-58396b963828
+		summarizeBy: none
+		sourceColumn: index_germany_100
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_among_states
+		dataType: int64
+		formatString: 0
+		lineageTag: e925e9e1-4088-4459-802e-af63aee7aa27
+		summarizeBy: none
+		sourceColumn: rank_among_states
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_5y_ago
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4897659c-39b9-44a3-a68e-c73941b9b2b2
+		summarizeBy: none
+		sourceColumn: value_5y_ago
+
+		annotation SummarizationSetBy = Automatic
+
+	column change_5y
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 39c4c76b-7a90-4493-82f9-e4f937f0ce58
+		summarizeBy: none
+		sourceColumn: change_5y
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_10y_ago
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dcc8efcb-dcfd-4fcb-9474-7f10d9408067
+		summarizeBy: none
+		sourceColumn: value_10y_ago
+
+		annotation SummarizationSetBy = Automatic
+
+	column change_10y
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 42e77c11-b57c-42ba-98d0-3897c7717711
+		summarizeBy: none
+		sourceColumn: change_10y
+
+		annotation SummarizationSetBy = Automatic
+
+	partition state_scorecard = m
+		mode: import
+		source =
+				let
+				    Quelle = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+				    Katalog = Quelle{[Name = "workspace", Kind = "Database"]}[Data],
+				    Schema = Katalog{[Name = "gold_tables", Kind = "Schema"]}[Data],
+				    Tabelle = Schema{[Name = "state_scorecard", Kind = "Table"]}[Data]
+				in
+				    Tabelle
+
+	annotation PBI_ResultType = Table

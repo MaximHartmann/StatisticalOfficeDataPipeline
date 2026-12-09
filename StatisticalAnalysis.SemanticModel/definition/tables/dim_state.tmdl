@@ -1,0 +1,119 @@
+table dim_state
+	lineageTag: 66f6b28f-66a4-4013-a643-38eb76d47a05
+
+	column state_code
+		dataType: string
+		lineageTag: b1efac3c-84e4-453d-99eb-d05fc7ef6f1d
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: 190d1339-92e8-4961-9b0b-5dd511a061d4
+		summarizeBy: none
+		sourceColumn: state_name
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_abbr
+		dataType: string
+		lineageTag: a7b89c8d-7b82-40d4-8371-228e1973fbfb
+		summarizeBy: none
+		sourceColumn: state_abbr
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_code
+		dataType: string
+		lineageTag: fdfc2133-5ab9-4741-935a-18ca106ac3bc
+		summarizeBy: none
+		sourceColumn: iso_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column region_type
+		dataType: string
+		lineageTag: 93c9c4f2-2e08-4ae8-b180-8ce533464085
+		summarizeBy: none
+		sourceColumn: region_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column capital
+		dataType: string
+		lineageTag: 46def082-ea37-4993-a4e7-3b0d4a8420ec
+		summarizeBy: none
+		sourceColumn: capital
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a2cb2fe1-e555-4724-8765-bd4acfedabf7
+		summarizeBy: none
+		sourceColumn: latitude
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c5d6bef-3fcd-4347-ac1c-d6d8702f64e0
+		summarizeBy: none
+		sourceColumn: longitude
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_state
+		dataType: boolean
+		lineageTag: 75566d1b-1ee8-4097-bc7a-4554fbf6df1a
+		summarizeBy: none
+		sourceColumn: is_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_bw
+		dataType: boolean
+		lineageTag: a1301303-1e0d-4665-bccf-d34ae4659571
+		summarizeBy: none
+		sourceColumn: is_bw
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_location
+		dataType: string
+		lineageTag: 14963f51-d2c2-40e8-b1ba-f2d5656fc8e4
+		summarizeBy: none
+		sourceColumn: map_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: ffbd0d70-341f-4a07-ad9a-6a1b6fae4ee8
+		summarizeBy: none
+		sourceColumn: sort_order
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = m
+		mode: import
+		source =
+				let
+				    Quelle = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+				    Katalog = Quelle{[Name = "workspace", Kind = "Database"]}[Data],
+				    Schema = Katalog{[Name = "gold_tables", Kind = "Schema"]}[Data],
+				    Tabelle = Schema{[Name = "dim_state", Kind = "Table"]}[Data]
+				in
+				    Tabelle
+
+	annotation PBI_ResultType = Table

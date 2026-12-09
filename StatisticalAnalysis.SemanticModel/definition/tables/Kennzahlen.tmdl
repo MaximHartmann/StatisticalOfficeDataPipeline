@@ -1,0 +1,1275 @@
+table Kennzahlen
+	lineageTag: fa1d29e1-83cf-4d8c-9680-0f7dd268e90c
+
+	measure 'Land Code' = SELECTEDVALUE ( auswahl_land[Code], "08" )
+		displayFolder: Auswahl
+		lineageTag: 7aee5a53-7314-4562-b4ca-047a09538f62
+
+	measure 'Land Name' = SELECTEDVALUE ( auswahl_land[Bundesland], "Baden-Württemberg" )
+		displayFolder: Auswahl
+		lineageTag: dd5a3570-b147-4d3e-bf90-30c52262f308
+
+	measure 'Land Kurz' = IF ( [Land Code] = "13", "Meckl.-Vorpommern", [Land Name] )
+		displayFolder: Auswahl
+		lineageTag: 16c829dc-63f6-434f-b536-add72aa4911c
+
+	measure 'Bundesland Name' = SELECTEDVALUE ( dim_state[state_name] )
+		displayFolder: Auswahl
+		lineageTag: efdd867e-3f72-41aa-8304-509eea53f114
+
+	measure 'Arbeitslosenquote Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[unemployment_rate_pct] ), dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: fa32ac68-629b-4c43-9c91-e553073b91a6
+
+	measure 'Arbeitslosenquote DE' = CALCULATE ( AVERAGE ( kpi_state_year[unemployment_rate_pct] ), dim_state[state_code] = "DG" )
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 2f69e797-2be0-46ab-8a6d-39f28dcf0c20
+
+	measure 'BIP je Einwohner Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[gdp_per_capita_eur] ), dim_state[state_code] = _c )
+			```
+		formatString: #,0 €
+		displayFolder: Zeitreihen
+		lineageTag: 1a86e587-a77d-47d8-8354-c37d2732f633
+
+	measure 'BIP je Einwohner DE' = CALCULATE ( AVERAGE ( kpi_state_year[gdp_per_capita_eur] ), dim_state[state_code] = "DG" )
+		formatString: #,0 €
+		displayFolder: Zeitreihen
+		lineageTag: df26c2ef-7049-4b6a-8a5d-a4bc76351d89
+
+	measure 'Inflationsrate Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[inflation_pct] ), dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 385f8622-969a-459f-adc0-a4b0a71092ed
+
+	measure 'Inflationsrate DE' = CALCULATE ( AVERAGE ( kpi_state_year[inflation_pct] ), dim_state[state_code] = "DG" )
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 69c53908-7049-44e9-aa62-64bb1d2a5636
+
+	measure 'Durchschnittsalter Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[average_age] ), dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 257e88b9-4416-4e00-a531-7245b9555243
+
+	measure 'Durchschnittsalter DE' = CALCULATE ( AVERAGE ( kpi_state_year[average_age] ), dim_state[state_code] = "DG" )
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 8a86beb0-5225-41d6-93b1-fe0d4eda156f
+
+	measure 'Wanderungssaldo je 1.000 EW Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[net_migration_per_1000] ), dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 4481f48b-6d19-4c31-b945-06fc5805dfd6
+
+	measure 'Wanderungssaldo je 1.000 EW DE' = CALCULATE ( AVERAGE ( kpi_state_year[net_migration_per_1000] ), dim_state[state_code] = "DG" )
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: ea95dc40-30e7-49a7-a050-e214b46f08fc
+
+	measure 'Geburten je 1.000 EW Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[births_per_1000] ), dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: d182b4c7-a4ee-42ef-8480-4cb3c4fcf72c
+
+	measure 'Geburten je 1.000 EW DE' = CALCULATE ( AVERAGE ( kpi_state_year[births_per_1000] ), dim_state[state_code] = "DG" )
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 57fa3da6-d30a-4d39-b93e-b63e8fc19927
+
+	measure 'Sterbefälle je 1.000 EW Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[deaths_per_1000] ), dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 7e633f2a-da16-4647-9a9e-50963428cd1b
+
+	measure 'Sterbefälle je 1.000 EW DE' = CALCULATE ( AVERAGE ( kpi_state_year[deaths_per_1000] ), dim_state[state_code] = "DG" )
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 579836c7-b18e-4c10-b11f-c94e278cea61
+
+	measure 'Einwohner Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[population] ), dim_state[state_code] = _c )
+			```
+		formatString: #,0
+		displayFolder: Zeitreihen
+		lineageTag: 2b03c7ea-c994-4248-9683-2677a17cebd5
+
+	measure 'Einwohner DE' = CALCULATE ( AVERAGE ( kpi_state_year[population] ), dim_state[state_code] = "DG" )
+		formatString: #,0
+		displayFolder: Zeitreihen
+		lineageTag: cb75e63b-b550-4efe-b748-ef2fc1891117
+
+	measure 'Lebenserwartung Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( kpi_state_year[life_expectancy_avg] ), dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: b4c1024e-fb48-43d5-8af4-6086a0504e4d
+
+	measure 'Lebenserwartung DE' = CALCULATE ( AVERAGE ( kpi_state_year[life_expectancy_avg] ), dim_state[state_code] = "DG" )
+		formatString: 0.0
+		displayFolder: Zeitreihen
+		lineageTag: 9e7005f1-87e7-471f-be36-3ed5042084fe
+
+	measure 'BIP je EW aktuell (Länder)' = ```
+			VAR _jahr = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS ( kpi_state_year ), NOT ISBLANK ( kpi_state_year[gdp_per_capita_eur] ) )
+			RETURN
+			    IF (
+			        SELECTEDVALUE ( dim_state[state_code] ) = "DG",
+			        BLANK (),
+			        CALCULATE ( AVERAGE ( kpi_state_year[gdp_per_capita_eur] ), kpi_state_year[year] = _jahr, REMOVEFILTERS ( dim_year ) )
+			    )
+			```
+		formatString: #,0 €
+		displayFolder: Aktuelles Jahr
+		lineageTag: f8037c28-b516-492a-8272-e01ed868d5bb
+
+	measure 'Arbeitslosenquote aktuell (Länder)' = ```
+			VAR _jahr = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS ( kpi_state_year ), NOT ISBLANK ( kpi_state_year[unemployment_rate_pct] ) )
+			RETURN
+			    IF (
+			        SELECTEDVALUE ( dim_state[state_code] ) = "DG",
+			        BLANK (),
+			        CALCULATE ( AVERAGE ( kpi_state_year[unemployment_rate_pct] ), kpi_state_year[year] = _jahr, REMOVEFILTERS ( dim_year ) )
+			    )
+			```
+		formatString: 0.0
+		displayFolder: Aktuelles Jahr
+		lineageTag: 157c9bd4-8c72-4b5a-8cd2-c6d7547b36d3
+
+	measure 'Einwohner aktuell (Länder)' = ```
+			VAR _jahr = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS ( kpi_state_year ), NOT ISBLANK ( kpi_state_year[population] ) )
+			RETURN
+			    IF (
+			        SELECTEDVALUE ( dim_state[state_code] ) = "DG",
+			        BLANK (),
+			        CALCULATE ( AVERAGE ( kpi_state_year[population] ), kpi_state_year[year] = _jahr, REMOVEFILTERS ( dim_year ) )
+			    )
+			```
+		formatString: #,0
+		displayFolder: Aktuelles Jahr
+		lineageTag: 8d555cd1-51d0-43d7-9eee-4d120e2feac4
+
+	measure 'Achse ALQ Max' = MAXX ( FILTER ( ALL ( dim_state ), dim_state[is_state] ), [Arbeitslosenquote aktuell (Länder)] ) * 1.2
+		formatString: 0.0
+		displayFolder: Formatierung
+		lineageTag: b064d20d-2e38-4acc-9180-5f3b1f77b852
+
+	measure 'Balkenfarbe' = ```
+			VAR _c = [Land Code]
+			RETURN SWITCH ( SELECTEDVALUE ( dim_state[state_code] ), _c, "#3B9BFF", "DG", "#FF9F43", "#3A4A63" )
+			```
+		displayFolder: Formatierung
+		lineageTag: 5b6012c3-e639-4b8f-8e35-52877cb8f8de
+
+	measure 'Kachel population' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "population", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) ) / 1000000
+			```
+		formatString: #,0.00
+		displayFolder: Kacheln
+		lineageTag: af81111e-6538-4e39-9b58-b6e72ce02140
+
+	measure 'Kachel population Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "population", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) ) / 1000000
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "population", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "population", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "#,0.00" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: c7d4fc98-9d12-4f21-9593-9144523c54c5
+
+	measure 'Kachel gdp_per_capita_eur' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "gdp_per_capita_eur", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: #,0
+		displayFolder: Kacheln
+		lineageTag: 95e622b8-f284-4e7e-ac67-b84cf742c324
+
+	measure 'Kachel gdp_per_capita_eur Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "gdp_per_capita_eur", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "gdp_per_capita_eur", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "gdp_per_capita_eur", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "#,0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 571c4fa4-879c-47e0-a240-db2905ca0d9a
+
+	measure 'Kachel unemployment_rate_pct' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "unemployment_rate_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: f40bbfdc-dc99-4aa6-bc49-3399e320173c
+
+	measure 'Kachel unemployment_rate_pct Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "unemployment_rate_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "unemployment_rate_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "unemployment_rate_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 775571f0-7e21-46f0-8f98-2138266c4790
+
+	measure 'Kachel life_expectancy_avg' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "life_expectancy_avg", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: 82dfbe88-f4dd-4b78-bf57-279015cf0ac3
+
+	measure 'Kachel life_expectancy_avg Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "life_expectancy_avg", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "life_expectancy_avg", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "life_expectancy_avg", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 9fe6b382-2005-46ba-ae91-39d5c4721116
+
+	measure 'Kachel average_age' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "average_age", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: 87780db8-8d78-46df-bd85-bec552a1ba9a
+
+	measure 'Kachel average_age Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "average_age", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "average_age", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "average_age", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 6552b3bd-2d1f-400c-9c91-6ba8f3dfa1ac
+
+	measure 'Kachel inflation_pct' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "inflation_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: 82deb54d-6caa-46fb-97ad-5e5bffcf8216
+
+	measure 'Kachel inflation_pct Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "inflation_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "inflation_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "inflation_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 4526a8ef-d48d-48d5-abf0-ca3e1f379513
+
+	measure 'Kachel share_65plus_pct' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "share_65plus_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: 392d33a3-0d98-470d-9eca-58e10dbb2f8b
+
+	measure 'Kachel share_65plus_pct Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "share_65plus_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "share_65plus_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "share_65plus_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 12a3ac5e-fa36-4c85-bc74-11093eed6fe1
+
+	measure 'Kachel old_age_dependency' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "old_age_dependency", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: 6ac97dfe-89be-45c4-85b2-5d43a2522551
+
+	measure 'Kachel old_age_dependency Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "old_age_dependency", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "old_age_dependency", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "old_age_dependency", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 27d70f59-ef94-4e5c-a68b-6e45d454d71b
+
+	measure 'Kachel births_per_1000' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "births_per_1000", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: a39f3fa6-6925-4f71-bae7-694ce66af833
+
+	measure 'Kachel births_per_1000 Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "births_per_1000", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "births_per_1000", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "births_per_1000", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 26683f63-0686-4e4f-b10b-ab28881a1bdd
+
+	measure 'Kachel gdp_growth_nominal_pct' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "gdp_growth_nominal_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: 271bfcee-b136-4096-9b8d-60b59dc17d18
+
+	measure 'Kachel gdp_growth_nominal_pct Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "gdp_growth_nominal_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "gdp_growth_nominal_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "gdp_growth_nominal_pct", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: 15e09219-cacb-4d4c-a636-f48e96a86acf
+
+	measure 'Kachel vacancies_per_100_unemployed' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[kpi_key] = "vacancies_per_100_unemployed", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			```
+		formatString: 0.0
+		displayFolder: Kacheln
+		lineageTag: 525251e2-a182-4e6f-b222-6ea106871151
+
+	measure 'Kachel vacancies_per_100_unemployed Info' = ```
+			VAR _c = [Land Code]
+			VAR _de = CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[kpi_key] = "vacancies_per_100_unemployed", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _rk = CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[kpi_key] = "vacancies_per_100_unemployed", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			VAR _j = CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[kpi_key] = "vacancies_per_100_unemployed", state_scorecard[state_code] = _c, REMOVEFILTERS ( dim_kpi ) )
+			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
+			```
+		displayFolder: Kacheln
+		lineageTag: db5ef476-9c63-4ec4-9e37-13e88a339f2d
+
+	measure 'SC Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[state_code] = _c )
+			```
+		displayFolder: Scorecard
+		lineageTag: ded8641e-05b3-4c08-8c17-504d473c9b1c
+
+		formatStringDefinition = SELECTEDVALUE ( dim_kpi[format_string], "#,0.0" )
+
+	measure 'SC Deutschland' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[state_code] = _c )
+			```
+		displayFolder: Scorecard
+		lineageTag: ccdf77a8-6fdf-417a-8cd0-148c3b147b07
+
+		formatStringDefinition = SELECTEDVALUE ( dim_kpi[format_string], "#,0.0" )
+
+	measure 'SC Veränderung 10 Jahre' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( SUM ( state_scorecard[change_10y] ), state_scorecard[state_code] = _c )
+			```
+		displayFolder: Scorecard
+		lineageTag: c828201a-3119-4638-a18a-5c6b21b5c184
+
+		formatStringDefinition = SELECTEDVALUE ( dim_kpi[format_string], "#,0.0" )
+
+	measure 'SC Jahr' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( MAX ( state_scorecard[latest_year] ), state_scorecard[state_code] = _c )
+			```
+		formatString: 0
+		displayFolder: Scorecard
+		lineageTag: 3d40232a-7a8a-4455-ad2c-d113b68d0f8e
+
+	measure 'SC Rang' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( MIN ( state_scorecard[rank_among_states] ), state_scorecard[state_code] = _c )
+			```
+		formatString: 0
+		displayFolder: Scorecard
+		lineageTag: 4c8dd39b-22b4-4cea-bdcd-d7a0b863c070
+
+	measure 'SC Rang bewertet' = IF ( ISBLANK ( SELECTEDVALUE ( dim_kpi[higher_is_better] ) ), BLANK (), [SC Rang] )
+		formatString: 0
+		displayFolder: Scorecard
+		lineageTag: f00b9151-0d9c-45c9-ace1-4f00576b35a3
+
+	measure 'SC Rangfarbe' = ```
+			VAR _r = [SC Rang]
+			VAR _h = SELECTEDVALUE ( dim_kpi[higher_is_better] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _r ) || ISBLANK ( _h ), "#5B6E8C",
+			        _r <= 4, "#2EC4A6",
+			        _r >= 13, "#FF6B6B",
+			        "#5B6E8C"
+			    )
+			```
+		displayFolder: Scorecard
+		lineageTag: cf35898d-ceb2-4a45-b877-1166dc60a56b
+
+	measure 'Titel Wo steht' = "Wo steht " & [Land Kurz] & "?"
+		displayFolder: Titel
+		lineageTag: 971b1574-6fb3-4165-8bb9-4f87c6177b11
+
+	measure 'Titel Scorecard' = "Scorecard " & [Land Kurz]
+		displayFolder: Titel
+		lineageTag: c96ec6db-06c0-49b2-8b4c-5b305e0813d5
+
+	measure 'KPI gewählt' = ```
+			VAR _one = SELECTEDVALUE ( dim_kpi[kpi_key] )
+			VAR _first = MAXX ( TOPN ( 1, VALUES ( dim_kpi ), dim_kpi[sort_order], ASC ), dim_kpi[kpi_key] )
+			RETURN COALESCE ( _one, _first, "gdp_per_capita_eur" )
+			```
+		displayFolder: Vergleich
+		lineageTag: caad972d-758e-451c-b6a6-03c5792bf45a
+
+	measure 'Jahr gewählt' = ```
+			VAR _k = [KPI gewählt]
+			RETURN
+			    IF (
+			        ISFILTERED ( dim_year[year] ),
+			        MAX ( dim_year[year] ),
+			        CALCULATE ( MAX ( kpi_long[year] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			    )
+			```
+		formatString: 0
+		displayFolder: Vergleich
+		lineageTag: 5bec6371-c9f4-43a6-a453-e67b0d358656
+
+	measure 'Wert' = ```
+			VAR _c = [Land Code]
+			VAR _k = [KPI gewählt]
+			VAR _j = [Jahr gewählt]
+			RETURN CALCULATE ( SUM ( kpi_long[value] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, dim_year[year] = _j )
+			```
+		displayFolder: Vergleich
+		lineageTag: 4f5cc0ba-1500-4a89-8f46-58695fae5941
+
+		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
+
+	measure 'Wert (Länder)' = IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), [Wert] )
+		displayFolder: Vergleich
+		lineageTag: cfbd177f-b6fe-4083-ae8d-db369aff02b1
+
+		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
+
+	measure 'Wert Land' = ```
+			VAR _c = [Land Code]
+			VAR _k = [KPI gewählt]
+			VAR _j = [Jahr gewählt]
+			RETURN CALCULATE ( SUM ( kpi_long[value] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, dim_year[year] = _j, dim_state[state_code] = _c )
+			```
+		displayFolder: Vergleich
+		lineageTag: 4093f611-b828-4cc3-91a7-ad614824dba2
+
+		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
+
+	measure 'Wert Deutschland' = ```
+			VAR _c = [Land Code]
+			VAR _k = [KPI gewählt]
+			VAR _j = [Jahr gewählt]
+			RETURN CALCULATE ( SUM ( kpi_long[value] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, dim_year[year] = _j, dim_state[state_code] = "DG" )
+			```
+		displayFolder: Vergleich
+		lineageTag: a2a6b9d8-1d3a-4282-8f0b-fc7ec19fd9e3
+
+		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
+
+	measure 'Abweichung Land zu DE' = [Wert Land] - [Wert Deutschland]
+		displayFolder: Vergleich
+		lineageTag: 651af134-3759-4f1e-bf30-260e6c005770
+
+		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
+
+	measure 'Rang Land' = ```
+			VAR _c = [Land Code]
+			VAR _k = [KPI gewählt]
+			VAR _j = [Jahr gewählt]
+			RETURN CALCULATE ( MIN ( kpi_long[rank_among_states] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, dim_year[year] = _j, dim_state[state_code] = _c )
+			```
+		formatString: 0
+		displayFolder: Vergleich
+		lineageTag: 4f3a5b38-ad34-4f6f-abab-03e15680371a
+
+	measure 'Achse Jahr Start KPI' = ```
+			VAR _k = [KPI gewählt]
+			RETURN CALCULATE ( MIN ( kpi_long[year] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0
+		displayFolder: Formatierung
+		lineageTag: 858707db-896b-4b16-8dac-63eed764e129
+
+	measure 'Titel Thema' = "Kennzahlen zum Thema " & SELECTEDVALUE ( dim_kpi[category] ) & " · " & [Land Kurz]
+		displayFolder: Titel
+		lineageTag: b42e4405-758f-4cb9-999d-ad58a1662399
+
+	measure 'Rang Land Text' = "Platz " & [Rang Land] & " von 16"
+		displayFolder: Vergleich
+		lineageTag: b9a915da-2bbb-4261-b350-b198d004f5b2
+
+	measure 'KPI Titel' = ```
+			VAR _l = LOOKUPVALUE ( dim_kpi[kpi_label], dim_kpi[kpi_key], [KPI gewählt] )
+			VAR _u = LOOKUPVALUE ( dim_kpi[unit], dim_kpi[kpi_key], [KPI gewählt] )
+			RETURN _l & IF ( _u <> "", " (" & _u & ")" )
+			```
+		displayFolder: Vergleich
+		lineageTag: 99f8daca-05f2-4551-91d1-d7d7c370db70
+
+	measure 'Titel Ranking' = [KPI Titel] & " · alle Länder · " & [Jahr gewählt]
+		displayFolder: Titel
+		lineageTag: 630691c2-c845-44f1-bfb2-861be241d7d1
+
+	measure 'Titel Zeitreihe' = [KPI Titel] & " · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: d24509bc-6fe4-4b50-a43c-f21f645ffc61
+
+	measure 'Titel Abweichung' = "Abweichung " & [Land Kurz] & " zu Deutschland · " & [KPI Titel]
+		displayFolder: Titel
+		lineageTag: fcf79392-1bb2-4017-b61c-a67358eb9ba7
+
+	measure 'Titel Wert Land' = [Land Kurz] & " · " & [Jahr gewählt]
+		displayFolder: Titel
+		lineageTag: 382fe723-70f8-44fc-b14f-49e665708925
+
+	measure 'KPI Bedeutung' = ```
+			VAR _k = [KPI gewählt]
+			VAR _l = LOOKUPVALUE ( dim_kpi[kpi_label], dim_kpi[kpi_key], _k )
+			VAR _u = LOOKUPVALUE ( dim_kpi[unit], dim_kpi[kpi_key], _k )
+			RETURN _l & IF ( _u <> "", "  ·  Einheit: " & _u )
+			```
+		displayFolder: Titel
+		lineageTag: 30ef76c3-8235-44c2-9599-1cb2efb42711
+
+	measure 'Rang Bedeutung' = ```
+			VAR _h = LOOKUPVALUE ( dim_kpi[higher_is_better], dim_kpi[kpi_key], [KPI gewählt] )
+			RETURN "unter 16 Ländern  ·  Platz 1 = " & IF ( _h == FALSE (), "niedrigster", "höchster" ) & " Wert"
+			```
+		displayFolder: Titel
+		lineageTag: f4783027-6cbd-4f4a-8ddc-a72197b9910c
+
+	measure 'Titel Wert DE' = "Deutschland · " & [Jahr gewählt]
+		displayFolder: Titel
+		lineageTag: 2f4b2679-20f8-47da-a22a-bafb1e3187a2
+
+	measure 'Titel Rang Land' = "Rang " & [Land Kurz]
+		displayFolder: Titel
+		lineageTag: 6842d1f2-aa02-4a7e-8e4c-c0c30199a08c
+
+	measure 'Altersanteil Land' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( age_distribution[year] ), REMOVEFILTERS ( age_distribution ) )
+			RETURN
+			    IF (
+			        MAX ( age_distribution[age] ) >= 90,
+			        BLANK (),
+			        CALCULATE ( SUM ( age_distribution[share_pct] ), age_distribution[state_code] = _c, age_distribution[year] = _j )
+			    )
+			```
+		formatString: 0.00
+		displayFolder: Demografie
+		lineageTag: ef0d8a41-978c-49e3-91f6-e1499d364175
+
+	measure 'Altersanteil DE' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( age_distribution[year] ), REMOVEFILTERS ( age_distribution ) )
+			RETURN
+			    IF (
+			        MAX ( age_distribution[age] ) >= 90,
+			        BLANK (),
+			        CALCULATE ( SUM ( age_distribution[share_pct] ), age_distribution[state_code] = "DG", age_distribution[year] = _j )
+			    )
+			```
+		formatString: 0.00
+		displayFolder: Demografie
+		lineageTag: c81fa9f3-c953-4b2b-b1a6-847af87ddae7
+
+	measure 'Titel Altersstruktur' = ```
+			VAR _j = CALCULATE ( MAX ( age_distribution[year] ), REMOVEFILTERS ( age_distribution ) )
+			RETURN "Altersstruktur " & _j & " · " & [Land Kurz] & " vs. Deutschland (% je Altersjahr)"
+			```
+		displayFolder: Titel
+		lineageTag: 2d1e4fce-cabf-4957-b561-9bd9dea59a99
+
+	measure 'Titel Geburten Sterbefälle' = "Geburten und Sterbefälle je 1.000 Einwohner · " & [Land Kurz]
+		displayFolder: Titel
+		lineageTag: d5a2143f-c83f-4d9a-87cf-2fda564647e8
+
+	measure 'Lebenserwartung Frauen Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "W", dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 564ac9d2-4185-4316-a5c6-ab2e3b12a79a
+
+	measure 'Lebenserwartung Frauen DE' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "W", dim_state[state_code] = "DG" )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 470aaf6e-f7b3-4e90-b3b3-19ff49341dda
+
+	measure 'Lebenserwartung Frauen aktuell' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "W", gender_kpi[year] = _j, dim_state[state_code] = _c, REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 25a643d1-3c64-47e3-afd9-8d51256aa3a8
+
+	measure 'Lebenserwartung Frauen aktuell DE' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "W", gender_kpi[year] = _j, dim_state[state_code] = "DG", REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 1e7fddec-2cf4-4b25-bd8a-2328757ecf2f
+
+	measure 'Lebenserwartung Frauen Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Lebenserwartung Frauen aktuell DE], "0.0" )
+		displayFolder: Frauen & Männer
+		lineageTag: c4cf956e-803b-477d-9e41-f3d2144a5a42
+
+	measure 'Lebenserwartung Männer Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "M", dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 4f2e2993-d9da-4c2a-a3f5-ed3eb0713b21
+
+	measure 'Lebenserwartung Männer DE' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "M", dim_state[state_code] = "DG" )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 6b9aa5c1-9fe6-4555-a210-aff4b35aaaf3
+
+	measure 'Lebenserwartung Männer aktuell' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "M", gender_kpi[year] = _j, dim_state[state_code] = _c, REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 7e39a02a-35a2-461e-8dff-afb7d017b7c0
+
+	measure 'Lebenserwartung Männer aktuell DE' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "M", gender_kpi[year] = _j, dim_state[state_code] = "DG", REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 2cacbb4d-b264-4985-bc3a-1bf6ca827a00
+
+	measure 'Lebenserwartung Männer Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Lebenserwartung Männer aktuell DE], "0.0" )
+		displayFolder: Frauen & Männer
+		lineageTag: 35b98c91-c44a-464a-93db-487e278c45a8
+
+	measure 'Arbeitslosenquote Frauen Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "W", dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 3aa330da-0cd6-40ce-bc1b-ea4acb3c1a2b
+
+	measure 'Arbeitslosenquote Frauen DE' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "W", dim_state[state_code] = "DG" )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 51a7db7f-d0fe-4156-b293-97a9f0381385
+
+	measure 'Arbeitslosenquote Frauen aktuell' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "W", gender_kpi[year] = _j, dim_state[state_code] = _c, REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: ae7ed7d2-c3e1-46fe-99bf-5cbbd20dbf71
+
+	measure 'Arbeitslosenquote Frauen aktuell DE' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "W", gender_kpi[year] = _j, dim_state[state_code] = "DG", REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: ddb3245d-b2ab-4d27-8658-ca07c82e4645
+
+	measure 'Arbeitslosenquote Frauen Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Arbeitslosenquote Frauen aktuell DE], "0.0" )
+		displayFolder: Frauen & Männer
+		lineageTag: a09cfa6c-73fa-464e-8715-270a3f784cff
+
+	measure 'Arbeitslosenquote Männer Land' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "M", dim_state[state_code] = _c )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: ee92c50e-a328-46ec-b776-19ee68c89263
+
+	measure 'Arbeitslosenquote Männer DE' = ```
+			VAR _c = [Land Code]
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "M", dim_state[state_code] = "DG" )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 3341453a-8fb7-4652-ba10-3706ea39acd2
+
+	measure 'Arbeitslosenquote Männer aktuell' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "M", gender_kpi[year] = _j, dim_state[state_code] = _c, REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: 4b0e125c-9c59-4b5d-b024-0528212cd70c
+
+	measure 'Arbeitslosenquote Männer aktuell DE' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			RETURN CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "unemployment_rate", gender_kpi[sex] = "M", gender_kpi[year] = _j, dim_state[state_code] = "DG", REMOVEFILTERS ( dim_year ) )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: bd9af065-732b-4057-af01-6b845835efd8
+
+	measure 'Arbeitslosenquote Männer Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Arbeitslosenquote Männer aktuell DE], "0.0" )
+		displayFolder: Frauen & Männer
+		lineageTag: 78cbcf32-cb7b-4bd5-8a78-151f3fa11035
+
+	measure 'Lebenserwartung Vorsprung Frauen' = [Lebenserwartung Frauen aktuell] - [Lebenserwartung Männer aktuell]
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: ee4e6268-97fa-408b-8d8a-42ded6e7a444
+
+	measure 'Lebenserwartung Vorsprung Frauen Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Lebenserwartung Frauen aktuell DE] - [Lebenserwartung Männer aktuell DE], "0.0" ) & " Jahre"
+		displayFolder: Frauen & Männer
+		lineageTag: 957a7c09-d571-487a-a3a6-129281456854
+
+	measure 'Frauenanteil' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "population", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			VAR _w = CALCULATE ( SUM ( gender_kpi[value] ), gender_kpi[kpi_key] = "population", gender_kpi[sex] = "W", gender_kpi[year] = _j, dim_state[state_code] = _c, REMOVEFILTERS ( dim_year ) )
+			VAR _m = CALCULATE ( SUM ( gender_kpi[value] ), gender_kpi[kpi_key] = "population", gender_kpi[sex] = "M", gender_kpi[year] = _j, dim_state[state_code] = _c, REMOVEFILTERS ( dim_year ) )
+			RETURN DIVIDE ( _w, _w + _m ) * 100
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: eb4b5e8d-079a-4654-bb75-5ee6802442eb
+
+	measure 'Frauenanteil Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "population", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  " & FORMAT ( DIVIDE ( [Frauenanteil], 100 - [Frauenanteil] ) * 100, "0" ) & " Frauen je 100 Männer"
+		displayFolder: Frauen & Männer
+		lineageTag: 764a6e2b-ef1d-4ec9-82d0-95b8719fa055
+
+	measure 'Lebenserwartung Vorsprung Frauen (Länder)' = ```
+			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
+			VAR _w = CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "W", gender_kpi[year] = _j, REMOVEFILTERS ( dim_year ) )
+			VAR _m = CALCULATE ( AVERAGE ( gender_kpi[value] ), gender_kpi[kpi_key] = "life_expectancy", gender_kpi[sex] = "M", gender_kpi[year] = _j, REMOVEFILTERS ( dim_year ) )
+			RETURN IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), _w - _m )
+			```
+		formatString: 0.0
+		displayFolder: Frauen & Männer
+		lineageTag: df2b63f2-33b7-4ec5-8400-ead4beadcab7
+
+	measure 'Pyramide Frauen' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( age_sex_distribution[year] ), REMOVEFILTERS ( age_sex_distribution ) )
+			RETURN CALCULATE ( SUM ( age_sex_distribution[share_pct] ), age_sex_distribution[sex] = "W", age_sex_distribution[state_code] = _c, age_sex_distribution[year] = _j )
+			```
+		formatString: 0.0;0.0
+		displayFolder: Frauen & Männer
+		lineageTag: f712e890-a2c2-446e-bd2d-5356d9f85412
+
+	measure 'Pyramide Männer' = ```
+			VAR _c = [Land Code]
+			VAR _j = CALCULATE ( MAX ( age_sex_distribution[year] ), REMOVEFILTERS ( age_sex_distribution ) )
+			RETURN -1 * CALCULATE ( SUM ( age_sex_distribution[share_pct] ), age_sex_distribution[sex] = "M", age_sex_distribution[state_code] = _c, age_sex_distribution[year] = _j )
+			```
+		formatString: 0.0;0.0
+		displayFolder: Frauen & Männer
+		lineageTag: ca1a7d62-fb23-4a4e-a03e-c6464c9f3777
+
+	measure 'Titel Pyramide' = ```
+			VAR _j = CALCULATE ( MAX ( age_sex_distribution[year] ), REMOVEFILTERS ( age_sex_distribution ) )
+			RETURN "Alterspyramide " & [Land Kurz] & " " & _j & " (% der Bevölkerung)"
+			```
+		displayFolder: Titel
+		lineageTag: e672c787-819a-4df1-92de-bb2745619110
+
+	measure 'Titel LE Geschlecht' = "Lebenserwartung (Jahre) · " & [Land Kurz]
+		displayFolder: Titel
+		lineageTag: 62ceea9b-a5b1-4c43-81b7-0c569fa66408
+
+	measure 'Titel ALQ Geschlecht' = "Arbeitslosenquote (%) · " & [Land Kurz]
+		displayFolder: Titel
+		lineageTag: 2d16cfd9-8ede-4e1b-aec7-b9fab932bb23
+
+	measure 'Erwerbstätigenquote Auswahl Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[employed] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 16fc79ca-5a9e-400d-a8f8-2e2f49328491
+
+	measure 'Erwerbstätigenquote Auswahl DE' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[employed] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = "DG", labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 47786d6f-54dd-4e8c-9034-950f73be56c8
+
+	measure 'Erwerbstätigenquote Auswahl (Länder)' = ```
+			IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[employed] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = SELECTEDVALUE ( dim_state[state_code] ), labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j ) )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 0703ea90-0852-4e47-9e99-c0ede294e1ca
+
+	measure 'Erwerbstätigenquote Frauen Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[employed] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = "Frauen",
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 299a24c3-79b0-4f92-9684-c0accdd39223
+
+	measure 'Erwerbstätigenquote Männer Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[employed] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = "Männer",
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 71127b16-9246-4e6d-8650-06730043f019
+
+	measure 'Kachel AM Erwerbstätigenquote' = ```
+			VAR _v = [Erwerbstätigenquote Auswahl Land]
+			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "0.0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: e751edf0-1f25-4bd6-8822-7b95f936e11d
+
+	measure 'Kachel AM Erwerbstätigenquote Info' = ```
+			VAR _d = [Erwerbstätigenquote Auswahl DE]
+			RETURN [AM Jahr] & "  ·  DE " & IF ( ISBLANK ( _d ), "n. v.", FORMAT ( _d, "0.0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: 39144c15-8bbb-42cc-ad41-30566e20215f
+
+	measure 'Erwerbsquote Auswahl Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[labour_force] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 02cf68ae-bc59-4fed-8069-bed2a83e1fff
+
+	measure 'Erwerbsquote Auswahl DE' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[labour_force] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = "DG", labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 5f1afd1f-7ab4-4975-9a7c-5dcc10cb39d9
+
+	measure 'Erwerbsquote Auswahl (Länder)' = ```
+			IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[labour_force] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = SELECTEDVALUE ( dim_state[state_code] ), labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j ) )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 278894bd-4e7f-4950-a227-ae4dea02d4eb
+
+	measure 'Erwerbsquote Frauen Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[labour_force] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = "Frauen",
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 7deab9e7-a0f3-40b6-9678-461e86e35ba1
+
+	measure 'Erwerbsquote Männer Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[labour_force] ), SUM ( labour_sex_age[population] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = "Männer",
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 00505d28-a036-403c-b3ac-3bf6b20bc800
+
+	measure 'Kachel AM Erwerbsquote' = ```
+			VAR _v = [Erwerbsquote Auswahl Land]
+			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "0.0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: 3b246dd6-c056-4934-bd99-53cc6ae76376
+
+	measure 'Kachel AM Erwerbsquote Info' = ```
+			VAR _d = [Erwerbsquote Auswahl DE]
+			RETURN [AM Jahr] & "  ·  DE " & IF ( ISBLANK ( _d ), "n. v.", FORMAT ( _d, "0.0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: f881901c-2ca7-4cd1-9825-aeafd576664e
+
+	measure 'Erwerbslosenquote Auswahl Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[unemployed] ), SUM ( labour_sex_age[labour_force] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: dce04259-5aef-4d98-ae4f-fbcd16d9a687
+
+	measure 'Erwerbslosenquote Auswahl DE' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[unemployed] ), SUM ( labour_sex_age[labour_force] ) ) * 100, labour_sex_age[state_code] = "DG", labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 75d0fb69-e7bb-4bdd-8c4e-9e5abfcfb871
+
+	measure 'Erwerbslosenquote Auswahl (Länder)' = ```
+			IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[unemployed] ), SUM ( labour_sex_age[labour_force] ) ) * 100, labour_sex_age[state_code] = SELECTEDVALUE ( dim_state[state_code] ), labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j ) )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 5683d52c-c0d9-4960-94eb-806562e4e3fb
+
+	measure 'Erwerbslosenquote Frauen Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[unemployed] ), SUM ( labour_sex_age[labour_force] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = "Frauen",
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 8842c31d-bfda-4dc0-8bde-dd1ed48dd9de
+
+	measure 'Erwerbslosenquote Männer Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( DIVIDE ( SUM ( labour_sex_age[unemployed] ), SUM ( labour_sex_age[labour_force] ) ) * 100, labour_sex_age[state_code] = _c, labour_sex_age[sex] = "Männer",
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: 0.0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 6db48701-9279-48e9-8572-91632efa9b8b
+
+	measure 'Kachel AM Erwerbslosenquote' = ```
+			VAR _v = [Erwerbslosenquote Auswahl Land]
+			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "0.0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: 354a7c8b-a109-4a17-8f81-f2da3ef13352
+
+	measure 'Kachel AM Erwerbslosenquote Info' = ```
+			VAR _d = [Erwerbslosenquote Auswahl DE]
+			RETURN [AM Jahr] & "  ·  DE " & IF ( ISBLANK ( _d ), "n. v.", FORMAT ( _d, "0.0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: 57ea0d96-172d-49bb-957f-7a5eff02d395
+
+	measure 'Erwerbstätige Auswahl Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( SUM ( labour_sex_age[employed] ), labour_sex_age[state_code] = _c, labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: #,0
+		displayFolder: Arbeitsmarkt
+		lineageTag: d5891978-15c3-4b29-a597-c2ddfad5e6ac
+
+	measure 'Kachel AM Erwerbstätige' = ```
+			VAR _v = [Erwerbstätige Auswahl Land]
+			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "#,0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: f2d313bd-ff53-4794-8b8f-21f6c1e91dbd
+
+	measure 'Erwerbslose Auswahl Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( SUM ( labour_sex_age[unemployed] ), labour_sex_age[state_code] = _c, labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: #,0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 801a85ab-e8f7-4a1b-95a1-e6d1d2143ce2
+
+	measure 'Kachel AM Erwerbslose' = ```
+			VAR _v = [Erwerbslose Auswahl Land]
+			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "#,0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: 8f5b92b9-7c1d-491e-a441-477af8abc4b5
+
+	measure 'Bevölkerung Auswahl Land' = ```
+			VAR _c = [Land Code]
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    CALCULATE ( SUM ( labour_sex_age[population] ), labour_sex_age[state_code] = _c, labour_sex_age[sex] = _s,
+			        labour_sex_age[age_from] = _lo, labour_sex_age[age_to] = _hi, labour_sex_age[year] = _j )
+			```
+		formatString: #,0
+		displayFolder: Arbeitsmarkt
+		lineageTag: 639f49ce-eb6f-4bae-9d9e-5f6a87a8168f
+
+	measure 'Kachel AM Bevölkerung' = ```
+			VAR _v = [Bevölkerung Auswahl Land]
+			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "#,0" ) )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: 5b75cd02-c9c8-40c7-bf01-ed1b23738d59
+
+	measure 'AM Jahr' = CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () )
+		formatString: 0
+		displayFolder: Arbeitsmarkt
+		lineageTag: c0a258bc-147b-4023-b316-ea9534c489b2
+
+	measure 'AM Gruppe' = ```
+			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
+			VAR _age = ISFILTERED ( auswahl_alter )
+			VAR _lo = IF ( _age, MIN ( auswahl_alter[Alter] ), 15 )
+			VAR _hi = IF ( _age, MAX ( auswahl_alter[AlterBis] ), 64 )
+			VAR _j = IF ( ISINSCOPE ( dim_year[year] ), MAX ( dim_year[year] ), CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () ) )
+			RETURN
+			    IF ( _s = "Alle", "Frauen und Männer", _s ) & ", " & _lo & IF ( _hi = 99, " Jahre und älter", "–" & _hi & " Jahre" )
+			```
+		displayFolder: Arbeitsmarkt
+		lineageTag: 5ebe3459-e760-4900-8285-b0d918cd2cff
+
+	measure 'Kachel AM Bevölkerung Info' = [AM Jahr] & "  ·  " & [AM Gruppe]
+		displayFolder: Arbeitsmarkt
+		lineageTag: 69ef5adb-993c-4c21-ba5c-612727b0744c
+
+	measure 'Kachel AM Erwerbstätige Info' = [AM Jahr] & "  ·  Erwerbslose: " & [Kachel AM Erwerbslose]
+		displayFolder: Arbeitsmarkt
+		lineageTag: ed577083-a48a-4eb9-bd06-469a1a3e90d7
+
+	measure 'AM Auswahl Text' = [Land Name] & "  ·  " & [AM Gruppe] & "  ·  Mikrozensus " & [AM Jahr]
+		displayFolder: Arbeitsmarkt
+		lineageTag: 001766e1-ebd9-4c48-9cb7-eebf956018e5
+
+	measure 'Titel AM Erwerbstätigenquote' = "Erwerbstätigenquote (%) · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: 5942df9b-0778-463e-987a-82a288b62eda
+
+	measure 'Titel AM Erwerbsquote' = "Erwerbsquote (%) · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: 9de8e91b-2ea1-483a-bb33-7e679979e1da
+
+	measure 'Titel AM Erwerbslosenquote' = "Erwerbslosenquote (%) · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: d777870a-baa9-4752-a027-6b9135672edf
+
+	measure 'Titel AM Altersprofil' = "Erwerbstätigenquote nach Alter (%) · " & [Land Kurz] & " " & [AM Jahr]
+		displayFolder: Titel
+		lineageTag: 5d3cf8fc-6e63-48ed-b498-b6914d8e6348
+
+	measure 'Titel AM Ranking' = "Erwerbstätigenquote (%) der Auswahl · alle Länder · " & [AM Jahr]
+		displayFolder: Titel
+		lineageTag: 9b163784-376b-4677-83e1-fb3b9c4a3409
+
+	measure 'Achse Jahr Ende' = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS () )
+		formatString: 0
+		displayFolder: Formatierung
+		lineageTag: 84b21dd9-7405-4345-9c9d-45d572ea25e1
+
+	measure 'Datenstand' = "Datenstand: " & FORMAT ( MAX ( kpi_state_year[loaded_at] ), "DD.MM.YYYY HH:mm" ) & "   ·   Quelle: Statistisches Bundesamt (Destatis), GENESIS-Online · Datenlizenz dl-de/by-2-0"
+		displayFolder: Info
+		lineageTag: b4df90d3-2ca5-41cb-aad2-33d1bf186479
+
+	measure 'Titel Durchschnittsalter' = "Durchschnittsalter (Jahre) · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: 8436a0da-5646-4b8b-9d7d-11351b323f82
+
+	measure 'Titel Wanderungssaldo je 1.000 EW' = "Wanderungssaldo je 1.000 EW · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: 7be38d62-99fe-4049-9f1f-8fc55a1c5fd4
+
+	measure 'Titel BIP je Einwohner' = "BIP je Einwohner (€) · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: 61142398-f23d-421f-b199-cc386c3cba66
+
+	measure 'Titel Arbeitslosenquote' = "Arbeitslosenquote (%) · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: 7e60de68-d445-4f15-ba31-3b56590d57d7
+
+	measure 'Titel Inflationsrate' = "Inflationsrate (%) · " & [Land Kurz] & " vs. Deutschland"
+		displayFolder: Titel
+		lineageTag: ccb44800-3abd-4037-9173-9cd2260d9356
+
+	column Hilfsspalte
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 314ff354-0e87-44ee-a37d-bc8ab95990e7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hilfsspalte]
+
+	partition Kennzahlen = calculated
+		mode: import
+		source = ROW ( "Hilfsspalte", 0 )
+

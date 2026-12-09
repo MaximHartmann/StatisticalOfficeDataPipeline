@@ -1,0 +1,31 @@
+table auswahl_geschlecht
+	lineageTag: 89f9b19a-0c8a-4061-b964-5da8c35950d3
+
+	column Geschlecht
+		dataType: string
+		lineageTag: 56f7e032-659d-4ed7-859d-268f4026c932
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Geschlecht]
+		sortByColumn: Sortierung
+
+	column Code
+		dataType: string
+		lineageTag: 16e4700c-f1bb-4404-a72e-7fc29e187774
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Code]
+		isHidden
+
+	column Sortierung
+		dataType: int64
+		lineageTag: 22c20779-9f4e-4245-87ae-a8d1e2c8a5c0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sortierung]
+		isHidden
+
+	partition auswahl_geschlecht = calculated
+		mode: import
+		source = DATATABLE ( "Geschlecht", STRING, "Code", STRING, "Sortierung", INTEGER, { { "Frauen und Männer", "Alle", 1 }, { "Nur Frauen", "Frauen", 2 }, { "Nur Männer", "Männer", 3 } } )
+

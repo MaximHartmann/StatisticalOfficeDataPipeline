@@ -1,0 +1,29 @@
+table auswahl_land
+	lineageTag: 4b1f00bc-64ef-477d-a087-ac0b1de2e73b
+
+	column Bundesland
+		dataType: string
+		lineageTag: 579d2723-67c4-4dc9-b23c-8ab437946525
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Bundesland]
+
+	column Code
+		dataType: string
+		lineageTag: dae3bb04-a408-4234-8a18-da078f13c027
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Code]
+
+	column Sortierung
+		dataType: int64
+		lineageTag: 0bdfa4fd-87e3-41e1-93cb-5bca0c26dc0d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sortierung]
+		isHidden
+
+	partition auswahl_land = calculated
+		mode: import
+		source = SELECTCOLUMNS ( FILTER ( dim_state, dim_state[is_state] ), "Bundesland", dim_state[state_name], "Code", dim_state[state_code], "Sortierung", dim_state[sort_order] )
+

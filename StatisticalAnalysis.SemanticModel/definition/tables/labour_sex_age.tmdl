@@ -1,0 +1,144 @@
+table labour_sex_age
+	lineageTag: aac33d54-7604-444a-ad37-258459e2f191
+
+	column state_code
+		dataType: string
+		lineageTag: 687d2139-5ac4-4759-a7bf-b2e014e15be3
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: 0ed296ab-6264-45ec-a892-f026abdcdb85
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 3a159cc5-8ea1-4797-89dd-23adae1af792
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_from
+		dataType: int64
+		formatString: 0
+		lineageTag: 814f2322-058e-4afe-b3ec-9b0f817d3572
+		summarizeBy: none
+		sourceColumn: age_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_to
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e89c8a0-aae8-4b0d-b945-cb84695dd70c
+		summarizeBy: none
+		sourceColumn: age_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column population
+		dataType: double
+		formatString: #,0
+		lineageTag: a6a6cb95-ce96-4343-b4dd-7dbed29e2f46
+		summarizeBy: none
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	column labour_force
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4db00c74-07a5-4754-9c37-fa460c510a0b
+		summarizeBy: none
+		sourceColumn: labour_force
+
+		annotation SummarizationSetBy = Automatic
+
+	column employed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0eed525e-65c4-47a7-b219-5c0f7b08dd1e
+		summarizeBy: none
+		sourceColumn: employed
+
+		annotation SummarizationSetBy = Automatic
+
+	column unemployed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 51efdb4b-df81-46c1-8575-6adce7c0f3f7
+		summarizeBy: none
+		sourceColumn: unemployed
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_label
+		dataType: string
+		lineageTag: c15020aa-0bb5-4133-b4df-d817d947433f
+		summarizeBy: none
+		sourceColumn: age_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_rate_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3e40c6ae-d0be-4234-a305-2b328b88e4ad
+		summarizeBy: none
+		sourceColumn: employment_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column activity_rate_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 10992ddc-94e0-43e9-aa5f-da16ff3da83c
+		summarizeBy: none
+		sourceColumn: activity_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column unemployment_rate_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 275a508e-81d8-4c4f-b602-41e24b5b2cfd
+		summarizeBy: none
+		sourceColumn: unemployment_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: cf815e1c-de43-47d9-bb21-7ae0d208e1b8
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_abbr
+		dataType: string
+		lineageTag: 69d47d52-511a-4991-a940-19b5e001b17f
+		summarizeBy: none
+		sourceColumn: state_abbr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition labour_sex_age = m
+		mode: import
+		source =
+				let
+				    Quelle = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+				    Katalog = Quelle{[Name = "workspace", Kind = "Database"]}[Data],
+				    Schema = Katalog{[Name = "gold_tables", Kind = "Schema"]}[Data],
+				    Tabelle = Schema{[Name = "labour_sex_age", Kind = "Table"]}[Data]
+				in
+				    Tabelle
+
+	annotation PBI_ResultType = Table

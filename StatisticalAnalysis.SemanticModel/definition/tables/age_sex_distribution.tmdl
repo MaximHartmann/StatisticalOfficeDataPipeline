@@ -1,0 +1,81 @@
+table age_sex_distribution
+	lineageTag: 373e5ad5-9418-44ce-8e6d-2d16e0b0b206
+
+	column state_code
+		dataType: string
+		lineageTag: cfd1e13d-34ec-4653-bb64-da895872b18e
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: 5210575b-deec-4a45-9df1-77cbc9004adf
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group_5y
+		dataType: string
+		lineageTag: cb9db741-e022-4f55-a753-76860c863dd2
+		summarizeBy: none
+		sourceColumn: age_group_5y
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 30a3cd8b-0bd5-4bae-bc8e-6f77a3b23635
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column population
+		dataType: double
+		formatString: #,0
+		lineageTag: f119e923-88c0-4dcc-b0d3-60ecd4693555
+		summarizeBy: none
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: d43dbd03-88ac-461f-a2c4-883aaacebda9
+		summarizeBy: none
+		sourceColumn: share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex_label
+		dataType: string
+		lineageTag: 73fb7e03-0074-44f0-adb7-6f67003217db
+		summarizeBy: none
+		sourceColumn: sex_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: bb895064-fb12-48dc-abd9-da4e2c6a43c3
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition age_sex_distribution = m
+		mode: import
+		source =
+				let
+				    Quelle = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+				    Katalog = Quelle{[Name = "workspace", Kind = "Database"]}[Data],
+				    Schema = Katalog{[Name = "gold_tables", Kind = "Schema"]}[Data],
+				    Tabelle = Schema{[Name = "age_sex_distribution", Kind = "Table"]}[Data]
+				in
+				    Tabelle
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,27 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: de-DE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DatabricksHost", "DatabricksHttpPath", "dim_state", "dim_kpi", "kpi_state_year", "kpi_long", "state_scorecard", "age_distribution", "gender_kpi", "age_sex_distribution", "labour_sex_age", "dim_year"]
+
+ref table dim_state
+ref table dim_kpi
+ref table kpi_state_year
+ref table kpi_long
+ref table state_scorecard
+ref table age_distribution
+ref table gender_kpi
+ref table age_sex_distribution
+ref table labour_sex_age
+ref table dim_year
+ref table auswahl_land
+ref table auswahl_geschlecht
+ref table auswahl_alter
+ref table Kennzahlen

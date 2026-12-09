@@ -1,0 +1,748 @@
+table kpi_state_year
+	lineageTag: 60f09a14-9122-4dc1-8e0f-de8d3ec07757
+
+	column state_code
+		dataType: string
+		lineageTag: 6f9b34a0-53c9-4582-8f21-08f98be12256
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: 3edeee6c-eb64-4a8b-a344-d9964eeced2e
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_abbr
+		dataType: string
+		lineageTag: f01aba73-63f8-4c7e-9e77-941cf86f43e4
+		summarizeBy: none
+		sourceColumn: state_abbr
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_bw
+		dataType: boolean
+		lineageTag: 5f459142-dba0-4df9-8dec-468a2d0a7c4d
+		summarizeBy: none
+		sourceColumn: is_bw
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		lineageTag: 23cbb957-41be-411d-94de-e328a20212d5
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column population
+		dataType: double
+		formatString: #,0
+		lineageTag: 74e67d30-8ac1-4096-bc58-42d4f5d724f3
+		summarizeBy: none
+		sourceColumn: population
+
+		annotation SummarizationSetBy = Automatic
+
+	column births
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bcecccd1-4720-4824-a2e4-7d1e8ae1c996
+		summarizeBy: none
+		sourceColumn: births
+
+		annotation SummarizationSetBy = Automatic
+
+	column deaths
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 23f37c88-7a54-4b6c-825b-a82044f8fef6
+		summarizeBy: none
+		sourceColumn: deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column immigration
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a268433f-0ee0-477d-a333-35cf0dedf85e
+		summarizeBy: none
+		sourceColumn: immigration
+
+		annotation SummarizationSetBy = Automatic
+
+	column emigration
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 16248bae-1ffc-4feb-98ab-133ee9eace7e
+		summarizeBy: none
+		sourceColumn: emigration
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_migration
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3122f50a-3a49-4635-8935-41fb936611d5
+		summarizeBy: none
+		sourceColumn: net_migration
+
+		annotation SummarizationSetBy = Automatic
+
+	column unemployed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4fcb7a06-37ff-4707-a95a-1be3a3c7c170
+		summarizeBy: none
+		sourceColumn: unemployed
+
+		annotation SummarizationSetBy = Automatic
+
+	column vacancies
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a2eaf2a0-f08e-4185-a4a1-cb902c1d5b12
+		summarizeBy: none
+		sourceColumn: vacancies
+
+		annotation SummarizationSetBy = Automatic
+
+	column unemployment_rate_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 36c730f4-4ad1-44d0-996b-252cbefe59e5
+		summarizeBy: none
+		sourceColumn: unemployment_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_mio_eur
+		dataType: double
+		formatString: #,0
+		lineageTag: b68c86db-7664-4ee2-a5b9-a902dcb10790
+		summarizeBy: none
+		sourceColumn: gdp_mio_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column cpi_2020_100
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 88a88aae-5c3d-4d7f-9a91-25f80d2450b8
+		summarizeBy: none
+		sourceColumn: cpi_2020_100
+
+		annotation SummarizationSetBy = Automatic
+
+	column arrivals
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ddafab0e-4cbc-48ad-8b1a-9e392ba9d397
+		summarizeBy: none
+		sourceColumn: arrivals
+
+		annotation SummarizationSetBy = Automatic
+
+	column overnight_stays
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 243d37d9-0883-4ea6-a2ca-9aa516e254ec
+		summarizeBy: none
+		sourceColumn: overnight_stays
+
+		annotation SummarizationSetBy = Automatic
+
+	column road_casualties
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e41247d1-e3fc-45e0-aaaf-b2580777ce9d
+		summarizeBy: none
+		sourceColumn: road_casualties
+
+		annotation SummarizationSetBy = Automatic
+
+	column road_deaths
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cfa13691-79c6-44f1-a8bc-629662853835
+		summarizeBy: none
+		sourceColumn: road_deaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column cars
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2544e3e4-1b63-42df-9f1c-23182f54f86a
+		summarizeBy: none
+		sourceColumn: cars
+
+		annotation SummarizationSetBy = Automatic
+
+	column motor_vehicles
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d1ce9461-0753-4c8c-874f-569f3cbd74fc
+		summarizeBy: none
+		sourceColumn: motor_vehicles
+
+		annotation SummarizationSetBy = Automatic
+
+	column life_exp_male
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0b98718a-4e10-4e12-a547-dd57ae824a9e
+		summarizeBy: none
+		sourceColumn: life_exp_male
+
+		annotation SummarizationSetBy = Automatic
+
+	column life_exp_female
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f8684f71-2d40-43f4-aac1-f7e81ccaea49
+		summarizeBy: none
+		sourceColumn: life_exp_female
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_under18
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 67d95b84-a716-40f9-be17-63f3bf7fbc66
+		summarizeBy: none
+		sourceColumn: pop_under18
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_20_64
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 25bb8e67-bd90-4bcc-bec0-c9e87174c2c3
+		summarizeBy: none
+		sourceColumn: pop_20_64
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_65plus
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cf8f7b83-34e6-4b35-8d9e-d9a59ac4e266
+		summarizeBy: none
+		sourceColumn: pop_65plus
+
+		annotation SummarizationSetBy = Automatic
+
+	column pop_80plus
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6ee17f78-9535-486e-b022-703dc4502ef3
+		summarizeBy: none
+		sourceColumn: pop_80plus
+
+		annotation SummarizationSetBy = Automatic
+
+	column area_km2
+		dataType: double
+		formatString: #,0
+		lineageTag: f72abcce-d6e9-4802-84f9-898382828eb5
+		summarizeBy: none
+		sourceColumn: area_km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column earn_hourly_eur
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b811a931-9f4f-4748-adb7-3214ee5a2861
+		summarizeBy: none
+		sourceColumn: earn_hourly_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column earn_hourly_w
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64007daf-fe4c-4edd-ab83-cbb8312fcfa7
+		summarizeBy: none
+		sourceColumn: earn_hourly_w
+
+		annotation SummarizationSetBy = Automatic
+
+	column earn_hourly_m
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 60db7daa-7226-4f88-bd8d-dbc91d206d12
+		summarizeBy: none
+		sourceColumn: earn_hourly_m
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender_pay_gap_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 34319c04-e526-4961-b9f5-f19f6214c686
+		summarizeBy: none
+		sourceColumn: gender_pay_gap_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_wage_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bec2374b-3317-4f7e-8f20-11ab784c95ef
+		summarizeBy: none
+		sourceColumn: low_wage_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column real_wage_change_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8b4d849e-bb18-48d6-824c-239cf7390c8c
+		summarizeBy: none
+		sourceColumn: real_wage_change_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_rate_15_64_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 93214184-2ac1-44c1-a753-8f2fdaf76a0f
+		summarizeBy: none
+		sourceColumn: employment_rate_15_64_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_rate_w_15_64_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 22685e14-8ae3-4955-850f-98fa0678db1d
+		summarizeBy: none
+		sourceColumn: employment_rate_w_15_64_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_rate_m_15_64_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7cbb8898-bd8d-4961-80c7-214fb49df4e7
+		summarizeBy: none
+		sourceColumn: employment_rate_m_15_64_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column population_growth_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c7db29b9-467a-49d6-b27c-e5562d7381d0
+		summarizeBy: none
+		sourceColumn: population_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column population_density
+		dataType: double
+		formatString: #,0.00
+		lineageTag: feb53663-8336-4bf5-b3ea-79a68338c884
+		summarizeBy: none
+		sourceColumn: population_density
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_under18_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d10d3c4a-4261-4c51-bf77-2831853967b2
+		summarizeBy: none
+		sourceColumn: share_under18_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_65plus_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1ba9cb0c-5a73-46b9-816d-e2bf6b26811b
+		summarizeBy: none
+		sourceColumn: share_65plus_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_80plus_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 04387819-ffb0-4024-84b7-1e316f54468d
+		summarizeBy: none
+		sourceColumn: share_80plus_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column old_age_dependency
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ad7d0e04-6183-466e-bc24-2322e526b4af
+		summarizeBy: none
+		sourceColumn: old_age_dependency
+
+		annotation SummarizationSetBy = Automatic
+
+	column youth_dependency
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6bcf9203-3ebd-45bd-8081-96195dc21a9a
+		summarizeBy: none
+		sourceColumn: youth_dependency
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_age
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af20f81f-88b5-4392-bff3-50c048ffbd02
+		summarizeBy: none
+		sourceColumn: average_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column births_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3e93ab1f-ac6f-4cae-aecf-855a2263a009
+		summarizeBy: none
+		sourceColumn: births_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column deaths_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 64f6fd1c-f92d-4dc4-b4a1-7cdf1129542b
+		summarizeBy: none
+		sourceColumn: deaths_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column natural_balance_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1e221bc4-dc6a-47ec-b4c6-67c80f2bbed1
+		summarizeBy: none
+		sourceColumn: natural_balance_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_migration_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5815c7f8-68f3-4e5e-bc26-7ab4f7c2b004
+		summarizeBy: none
+		sourceColumn: net_migration_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column vacancies_per_100_unemployed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6e87932f-2d44-47f1-802d-2d8b687bfc9a
+		summarizeBy: none
+		sourceColumn: vacancies_per_100_unemployed
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_per_capita_eur
+		dataType: double
+		formatString: #,0 €
+		lineageTag: ee794f77-b275-432d-af5a-2bdf45b3f34b
+		summarizeBy: none
+		sourceColumn: gdp_per_capita_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column gdp_growth_nominal_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 77f1e05b-ed95-4741-9781-af104b71f418
+		summarizeBy: none
+		sourceColumn: gdp_growth_nominal_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column inflation_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: be7628f7-5064-4321-9437-593f0aa475d4
+		summarizeBy: none
+		sourceColumn: inflation_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column overnight_stays_per_capita
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2a2ae78c-35a6-4124-80fd-5492a92cd648
+		summarizeBy: none
+		sourceColumn: overnight_stays_per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_stay_days
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0611d304-3a53-4f1f-b633-39c2fa81fc21
+		summarizeBy: none
+		sourceColumn: avg_stay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column road_casualties_per_100k
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fced3314-3dc8-40ca-b429-6798986dc142
+		summarizeBy: none
+		sourceColumn: road_casualties_per_100k
+
+		annotation SummarizationSetBy = Automatic
+
+	column road_deaths_per_1m
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 37cb6e73-dc68-410d-9647-07a2e9c6a06f
+		summarizeBy: none
+		sourceColumn: road_deaths_per_1m
+
+		annotation SummarizationSetBy = Automatic
+
+	column cars_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4b732bde-870b-4727-8c48-9d8986392ca7
+		summarizeBy: none
+		sourceColumn: cars_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column life_expectancy_avg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b5251e1b-9952-42e9-895e-462380b19c87
+		summarizeBy: none
+		sourceColumn: life_expectancy_avg
+
+		annotation SummarizationSetBy = Automatic
+
+	column living_space_per_capita
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3115c028-e285-445a-aee7-535da5b09ac2
+		summarizeBy: none
+		sourceColumn: living_space_per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column dwellings_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6a8535ff-e2f0-4e5b-bf12-6f8a09390e22
+		summarizeBy: none
+		sourceColumn: dwellings_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column permits_per_10000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2291601b-45ad-40a0-bb01-2288d9363075
+		summarizeBy: none
+		sourceColumn: permits_per_10000
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_cert_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f04a632f-d3d4-4c37-b0c9-392bfb5dc0d5
+		summarizeBy: none
+		sourceColumn: no_cert_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column abitur_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6aaee2da-94d5-451e-b4d3-51e0cadfc9a3
+		summarizeBy: none
+		sourceColumn: abitur_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column students_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dfec874f-369d-4265-861d-38461255f2e7
+		summarizeBy: none
+		sourceColumn: students_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_year_students_per_1000
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2afaf13b-81e9-4965-bdb0-7d3cd615ad37
+		summarizeBy: none
+		sourceColumn: first_year_students_per_1000
+
+		annotation SummarizationSetBy = Automatic
+
+	column female_students_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d94b3d30-cb55-4d7b-a2bd-d6f75a1ebf04
+		summarizeBy: none
+		sourceColumn: female_students_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_transport_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1286a986-6b97-4819-ae31-d0eb37b6c34f
+		summarizeBy: none
+		sourceColumn: settlement_transport_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column settlement_area_per_capita_m2
+		dataType: double
+		formatString: #,0.00
+		lineageTag: de198b4d-042f-40d6-8e1a-7fc67dff4365
+		summarizeBy: none
+		sourceColumn: settlement_area_per_capita_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column forest_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 393c0685-fc02-4850-8133-2a53df9183e6
+		summarizeBy: none
+		sourceColumn: forest_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column agriculture_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 84f90e95-7c24-492d-845b-72545f33ceab
+		summarizeBy: none
+		sourceColumn: agriculture_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column cinema_visits_per_capita
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d5af626e-6659-41d3-a32a-0d4bd2baddea
+		summarizeBy: none
+		sourceColumn: cinema_visits_per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column museum_visits_per_capita
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e6f1950e-c56f-44ac-9bc4-e444c1eb468d
+		summarizeBy: none
+		sourceColumn: museum_visits_per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column library_visits_per_capita
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f9a0ea06-ae75-4e99-ae1e-e5126b78a15b
+		summarizeBy: none
+		sourceColumn: library_visits_per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column cinema_screens_per_100k
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3147d8c0-d1e2-4023-b4ae-334564139b42
+		summarizeBy: none
+		sourceColumn: cinema_screens_per_100k
+
+		annotation SummarizationSetBy = Automatic
+
+	column pt_trips_per_capita
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cb366227-acb7-4df7-8988-d14c5c18abd0
+		summarizeBy: none
+		sourceColumn: pt_trips_per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column pt_pkm_per_capita
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e52ec701-d672-466a-b7fc-71594e44c042
+		summarizeBy: none
+		sourceColumn: pt_pkm_per_capita
+
+		annotation SummarizationSetBy = Automatic
+
+	column ev_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 570236e7-d888-41c1-82b3-fcb80729d45e
+		summarizeBy: none
+		sourceColumn: ev_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column phev_share_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8dee7fb4-2e24-4c2a-9320-29470fbcb126
+		summarizeBy: none
+		sourceColumn: phev_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column rail_km_per_100km2
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1a452695-ce32-4219-8c89-24015e6a39af
+		summarizeBy: none
+		sourceColumn: rail_km_per_100km2
+
+		annotation SummarizationSetBy = Automatic
+
+	column loaded_at
+		dataType: dateTime
+		lineageTag: d20e6544-a7d2-48f3-94d3-906317064a95
+		summarizeBy: none
+		sourceColumn: loaded_at
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition kpi_state_year = m
+		mode: import
+		source =
+				let
+				    Quelle = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+				    Katalog = Quelle{[Name = "workspace", Kind = "Database"]}[Data],
+				    Schema = Katalog{[Name = "gold_tables", Kind = "Schema"]}[Data],
+				    Tabelle = Schema{[Name = "kpi_state_year", Kind = "Table"]}[Data]
+				in
+				    Tabelle
+
+	annotation PBI_ResultType = Table

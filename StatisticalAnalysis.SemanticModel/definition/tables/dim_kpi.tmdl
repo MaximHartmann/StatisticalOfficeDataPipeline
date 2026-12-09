@@ -1,0 +1,82 @@
+table dim_kpi
+	lineageTag: fdfce62e-2804-4fdb-8b9a-0da55dacad35
+
+	column kpi_key
+		dataType: string
+		lineageTag: 6b6a990f-442a-4a40-8b80-46a947e5915d
+		summarizeBy: none
+		sourceColumn: kpi_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column kpi_label
+		dataType: string
+		lineageTag: bca67267-8a24-4a61-a299-2de5af559dd3
+		summarizeBy: none
+		sourceColumn: kpi_label
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: ef0f4e75-3600-4da7-b83c-54ed550107a5
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit
+		dataType: string
+		lineageTag: 624b6520-ec4c-4d47-b235-fb4e53fc378f
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column format_string
+		dataType: string
+		lineageTag: 8b325a75-3a4f-47f1-a964-85fdcad9e0d7
+		summarizeBy: none
+		sourceColumn: format_string
+
+		annotation SummarizationSetBy = Automatic
+
+	column higher_is_better
+		dataType: boolean
+		lineageTag: b2e2d94b-242b-4dac-a5ed-f984b67bfef1
+		summarizeBy: none
+		sourceColumn: higher_is_better
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: f2b67320-c05a-4a69-ba32-ebd66f340948
+		summarizeBy: none
+		sourceColumn: sort_order
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_core
+		dataType: boolean
+		lineageTag: d462d4e2-d681-4a2e-b695-c442411c48cc
+		summarizeBy: none
+		sourceColumn: is_core
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_kpi = m
+		mode: import
+		source =
+				let
+				    Quelle = Databricks.Catalogs(DatabricksHost, DatabricksHttpPath, [Catalog = null, Database = null, EnableAutomaticProxyDiscovery = null]),
+				    Katalog = Quelle{[Name = "workspace", Kind = "Database"]}[Data],
+				    Schema = Katalog{[Name = "gold_tables", Kind = "Schema"]}[Data],
+				    Tabelle = Schema{[Name = "dim_kpi", Kind = "Table"]}[Data]
+				in
+				    Tabelle
+
+	annotation PBI_ResultType = Table
