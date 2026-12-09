@@ -1,9 +1,9 @@
 table dim_year
-	lineageTag: b271dc04-3b7d-460d-b13c-840c271fbd9d
+	lineageTag: d4f6fb6a-3710-4337-aff0-62bf6636361f
 
 	column year
 		dataType: int64
-		lineageTag: 81f4ef79-b57f-48ae-be88-9447299ac37d
+		lineageTag: 8b7c5654-14b7-4dd4-99d3-8d7788df4e4f
 		summarizeBy: none
 		sourceColumn: year
 

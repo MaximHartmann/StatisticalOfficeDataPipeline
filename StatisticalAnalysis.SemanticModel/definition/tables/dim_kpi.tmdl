@@ -1,9 +1,9 @@
 table dim_kpi
-	lineageTag: fdfce62e-2804-4fdb-8b9a-0da55dacad35
+	lineageTag: 857c3e12-1bd5-418f-855c-55f659f22934
 
 	column kpi_key
 		dataType: string
-		lineageTag: 6b6a990f-442a-4a40-8b80-46a947e5915d
+		lineageTag: f2653627-eeb3-4a9b-8f00-800cf41d4548
 		summarizeBy: none
 		sourceColumn: kpi_key
 
@@ -11,7 +11,7 @@ table dim_kpi
 
 	column kpi_label
 		dataType: string
-		lineageTag: bca67267-8a24-4a61-a299-2de5af559dd3
+		lineageTag: a79c8f5b-2122-4504-8e2e-90452b0ce237
 		summarizeBy: none
 		sourceColumn: kpi_label
 		sortByColumn: sort_order
@@ -20,7 +20,7 @@ table dim_kpi
 
 	column category
 		dataType: string
-		lineageTag: ef0f4e75-3600-4da7-b83c-54ed550107a5
+		lineageTag: 95a7bb17-33d4-4af6-bcfd-0175b424cbc4
 		summarizeBy: none
 		sourceColumn: category
 
@@ -28,7 +28,7 @@ table dim_kpi
 
 	column unit
 		dataType: string
-		lineageTag: 624b6520-ec4c-4d47-b235-fb4e53fc378f
+		lineageTag: e2f5f79e-925d-4ca0-9b08-6bb815bdcadd
 		summarizeBy: none
 		sourceColumn: unit
 
@@ -36,7 +36,7 @@ table dim_kpi
 
 	column format_string
 		dataType: string
-		lineageTag: 8b325a75-3a4f-47f1-a964-85fdcad9e0d7
+		lineageTag: 013b8ba9-807d-4437-9fd7-dd0aa76b06c1
 		summarizeBy: none
 		sourceColumn: format_string
 
@@ -44,7 +44,7 @@ table dim_kpi
 
 	column higher_is_better
 		dataType: boolean
-		lineageTag: b2e2d94b-242b-4dac-a5ed-f984b67bfef1
+		lineageTag: 8532ca37-ffaa-4690-9699-85e086632780
 		summarizeBy: none
 		sourceColumn: higher_is_better
 
@@ -53,7 +53,7 @@ table dim_kpi
 	column sort_order
 		dataType: int64
 		formatString: 0
-		lineageTag: f2b67320-c05a-4a69-ba32-ebd66f340948
+		lineageTag: 7d27cfae-5450-45ea-b338-5cbeb924540d
 		summarizeBy: none
 		sourceColumn: sort_order
 		isHidden
@@ -62,7 +62,7 @@ table dim_kpi
 
 	column is_core
 		dataType: boolean
-		lineageTag: d462d4e2-d681-4a2e-b695-c442411c48cc
+		lineageTag: 23d4dd3e-892e-4e4f-bb97-6e632e7cc8f8
 		summarizeBy: none
 		sourceColumn: is_core
 

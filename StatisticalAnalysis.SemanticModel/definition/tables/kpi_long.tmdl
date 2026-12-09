@@ -1,9 +1,9 @@
 table kpi_long
-	lineageTag: 968ca2f0-95c7-4cf2-89e8-4121efa6907d
+	lineageTag: 281f8e15-deb2-4ff7-afdb-1d9705a472be
 
 	column kpi_key
 		dataType: string
-		lineageTag: f3884c92-65b5-40e6-9514-1509c6d10313
+		lineageTag: 0afc310b-666e-4a69-a4f2-6f2a0c4e2889
 		summarizeBy: none
 		sourceColumn: kpi_key
 
@@ -11,7 +11,7 @@ table kpi_long
 
 	column year
 		dataType: int64
-		lineageTag: e7339777-8049-4d55-b56d-1532dd03e466
+		lineageTag: 2a0e23e4-956a-46b0-add9-00a14a41158f
 		summarizeBy: none
 		sourceColumn: year
 
@@ -19,7 +19,7 @@ table kpi_long
 
 	column state_code
 		dataType: string
-		lineageTag: 7470de57-1e4b-40c0-8799-0aee72d992ad
+		lineageTag: 064c0be9-74bc-44ac-acee-4a022c796af7
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -27,7 +27,7 @@ table kpi_long
 
 	column state_name
 		dataType: string
-		lineageTag: e3fe7124-1ecb-4cbd-a849-3427b39f1f99
+		lineageTag: 4aedc0d4-dd54-4937-b0d6-57b6e083b7a3
 		summarizeBy: none
 		sourceColumn: state_name
 
@@ -35,7 +35,7 @@ table kpi_long
 
 	column state_abbr
 		dataType: string
-		lineageTag: 267ae21c-2d4c-484e-80c9-0d3197ac1e64
+		lineageTag: f3b68f75-60d6-474d-b2a6-b1f637f02f76
 		summarizeBy: none
 		sourceColumn: state_abbr
 
@@ -43,7 +43,7 @@ table kpi_long
 
 	column is_bw
 		dataType: boolean
-		lineageTag: 1c012542-883d-4ee7-81d4-e91d68dd69e6
+		lineageTag: ed6acdef-045b-40ed-9922-d25f36a372a8
 		summarizeBy: none
 		sourceColumn: is_bw
 
@@ -52,7 +52,7 @@ table kpi_long
 	column value
 		dataType: double
 		formatString: #,0.0
-		lineageTag: f3c4e165-a896-45e2-9202-f9f20344d1d3
+		lineageTag: 20994bd7-1d2a-46c2-8c5e-aa8e4eb88891
 		summarizeBy: none
 		sourceColumn: value
 
@@ -61,7 +61,7 @@ table kpi_long
 	column rank_among_states
 		dataType: int64
 		formatString: 0
-		lineageTag: 1b397fa1-57db-40c9-adbd-13eacf781a29
+		lineageTag: 94fa95a0-c59c-4337-907f-b061727ef089
 		summarizeBy: none
 		sourceColumn: rank_among_states
 
@@ -70,7 +70,7 @@ table kpi_long
 	column germany_value
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 01f3c9de-70cf-48c4-8fa7-ee8053653cf2
+		lineageTag: 5be9af63-1938-4975-9ca9-adf993ea601e
 		summarizeBy: none
 		sourceColumn: germany_value
 
@@ -79,7 +79,7 @@ table kpi_long
 	column diff_to_germany
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 893338d6-7733-4392-8a5c-b5fa9838f82a
+		lineageTag: d0744e1d-c9fe-4b46-ba6a-8665a6fa5d3f
 		summarizeBy: none
 		sourceColumn: diff_to_germany
 
@@ -88,7 +88,7 @@ table kpi_long
 	column index_germany_100
 		dataType: double
 		formatString: #,0.00
-		lineageTag: fffb4213-c642-4195-8f2c-17b223060083
+		lineageTag: 57d99676-e59e-4fa2-b691-ca41b94c5ee9
 		summarizeBy: none
 		sourceColumn: index_germany_100
 

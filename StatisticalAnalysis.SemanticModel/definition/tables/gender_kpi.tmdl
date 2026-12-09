@@ -1,9 +1,9 @@
 table gender_kpi
-	lineageTag: 3e5f9ba2-3fae-41d4-b7a1-4f8128905781
+	lineageTag: 4cbfc45f-d8b3-44dc-a5fd-1805ba7bb549
 
 	column state_code
 		dataType: string
-		lineageTag: ad8aa503-9a34-4dd9-bcd3-5d1579c8a99e
+		lineageTag: 30d26082-8d82-438c-9988-26cc889b1923
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -11,7 +11,7 @@ table gender_kpi
 
 	column state_name
 		dataType: string
-		lineageTag: ebf22d0e-a3ad-4fab-b281-386b2aa17b9a
+		lineageTag: a3b2e7d8-6ca7-47a5-a896-7c6591d757c3
 		summarizeBy: none
 		sourceColumn: state_name
 
@@ -19,7 +19,7 @@ table gender_kpi
 
 	column year
 		dataType: int64
-		lineageTag: 22f8c480-fbe5-49a7-9f98-4ec362c6d512
+		lineageTag: f08f0331-2d5f-484f-90c9-93bdc5fd600d
 		summarizeBy: none
 		sourceColumn: year
 
@@ -27,7 +27,7 @@ table gender_kpi
 
 	column kpi_key
 		dataType: string
-		lineageTag: 3b24f0f8-ffd2-4499-b520-403b5db77686
+		lineageTag: bf5591b2-f52d-4314-8587-d6a68e2cecad
 		summarizeBy: none
 		sourceColumn: kpi_key
 
@@ -35,7 +35,7 @@ table gender_kpi
 
 	column kpi_label
 		dataType: string
-		lineageTag: 1feb7511-b813-45ee-a26f-11ff6ec9bd11
+		lineageTag: 52864a10-6b81-4892-91a6-e25632a39a35
 		summarizeBy: none
 		sourceColumn: kpi_label
 
@@ -43,7 +43,7 @@ table gender_kpi
 
 	column unit
 		dataType: string
-		lineageTag: 24208204-eec7-4ed7-8dd8-e677755468c6
+		lineageTag: e7760ee5-7a70-4d36-b28b-9e3a3d213722
 		summarizeBy: none
 		sourceColumn: unit
 
@@ -51,7 +51,7 @@ table gender_kpi
 
 	column sex
 		dataType: string
-		lineageTag: 65ef9c5d-6d9c-4c21-9681-eb6b5cde43fd
+		lineageTag: 7e05501b-aca4-4e6e-8927-adfd4771bf76
 		summarizeBy: none
 		sourceColumn: sex
 
@@ -59,7 +59,7 @@ table gender_kpi
 
 	column sex_label
 		dataType: string
-		lineageTag: 160d761c-b946-4ccb-bebb-6d250828dfd0
+		lineageTag: 524b0466-dfe5-4d6a-bfc7-64cfea7c0ef5
 		summarizeBy: none
 		sourceColumn: sex_label
 
@@ -68,7 +68,7 @@ table gender_kpi
 	column value
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 29c8b1da-91b5-439c-8e9e-dfb57f946ba3
+		lineageTag: 3355afb6-75fd-409a-8dc7-9432b2fc38fb
 		summarizeBy: none
 		sourceColumn: value
 

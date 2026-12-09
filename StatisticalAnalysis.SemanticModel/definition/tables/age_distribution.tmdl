@@ -1,9 +1,9 @@
 table age_distribution
-	lineageTag: 5b70c7d7-4f60-4327-a2d7-7cba70666530
+	lineageTag: 8b2e9abf-1dd7-4971-a370-e8f4422b0956
 
 	column state_code
 		dataType: string
-		lineageTag: 4e0f0d0d-9857-4841-911f-ca7a3f37e6f0
+		lineageTag: a56e7cfe-0656-429e-8db8-2648f12ed033
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -11,7 +11,7 @@ table age_distribution
 
 	column year
 		dataType: int64
-		lineageTag: 1fc82f6a-108a-45cb-a7f5-03620419c502
+		lineageTag: 6b9358f0-59a9-470e-ac88-0f452e17056e
 		summarizeBy: none
 		sourceColumn: year
 
@@ -19,7 +19,7 @@ table age_distribution
 
 	column age
 		dataType: int64
-		lineageTag: 4bcce8e4-3909-4c92-83fe-b8199c5c97be
+		lineageTag: af0c5ed5-05a4-41de-aaf3-564d3bbbfe7f
 		summarizeBy: none
 		sourceColumn: age
 
@@ -28,7 +28,7 @@ table age_distribution
 	column population
 		dataType: double
 		formatString: #,0
-		lineageTag: 17b16941-895f-44cc-a5a4-675a373eaddf
+		lineageTag: 02a7cb3b-3b28-42fa-9cf9-e2dddbdd462f
 		summarizeBy: none
 		sourceColumn: population
 
@@ -37,7 +37,7 @@ table age_distribution
 	column share_pct
 		dataType: double
 		formatString: 0.00
-		lineageTag: 8267d005-b6de-4eaa-8255-5118e6258e0a
+		lineageTag: 47201d6f-4781-4821-91c6-5c01b7d482b0
 		summarizeBy: none
 		sourceColumn: share_pct
 
@@ -45,7 +45,7 @@ table age_distribution
 
 	column age_group_5y
 		dataType: string
-		lineageTag: 96a641f3-c587-4411-929e-affc445ef10d
+		lineageTag: 10cc91c5-7f98-4b3d-952d-4af8dd7dfb5d
 		summarizeBy: none
 		sourceColumn: age_group_5y
 
@@ -53,7 +53,7 @@ table age_distribution
 
 	column age_label
 		dataType: string
-		lineageTag: c5a5d530-8355-4eb1-b21a-ff9605df03a2
+		lineageTag: 3bed744f-f08a-4829-87fc-ccac9f0f1415
 		summarizeBy: none
 		sourceColumn: age_label
 
@@ -61,7 +61,7 @@ table age_distribution
 
 	column state_name
 		dataType: string
-		lineageTag: da970ad8-8e33-4147-becf-e4bb8e90b045
+		lineageTag: c40f2a45-564e-49b7-a1a6-180c5e2102fb
 		summarizeBy: none
 		sourceColumn: state_name
 

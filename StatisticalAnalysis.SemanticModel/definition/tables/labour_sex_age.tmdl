@@ -1,9 +1,9 @@
 table labour_sex_age
-	lineageTag: aac33d54-7604-444a-ad37-258459e2f191
+	lineageTag: b19e14ec-4554-48f6-b306-3397e4e8d28c
 
 	column state_code
 		dataType: string
-		lineageTag: 687d2139-5ac4-4759-a7bf-b2e014e15be3
+		lineageTag: dcb53665-611c-4e75-aa90-27e6885525ad
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -11,7 +11,7 @@ table labour_sex_age
 
 	column year
 		dataType: int64
-		lineageTag: 0ed296ab-6264-45ec-a892-f026abdcdb85
+		lineageTag: e42b764d-a619-4407-8853-f9b9c4dcfe67
 		summarizeBy: none
 		sourceColumn: year
 
@@ -19,7 +19,7 @@ table labour_sex_age
 
 	column sex
 		dataType: string
-		lineageTag: 3a159cc5-8ea1-4797-89dd-23adae1af792
+		lineageTag: 51f49c36-028d-4cac-a3a8-4bc480cb72fe
 		summarizeBy: none
 		sourceColumn: sex
 
@@ -28,7 +28,7 @@ table labour_sex_age
 	column age_from
 		dataType: int64
 		formatString: 0
-		lineageTag: 814f2322-058e-4afe-b3ec-9b0f817d3572
+		lineageTag: b25f1e98-f931-444e-b77f-dc0631f1ddac
 		summarizeBy: none
 		sourceColumn: age_from
 
@@ -37,7 +37,7 @@ table labour_sex_age
 	column age_to
 		dataType: int64
 		formatString: 0
-		lineageTag: 7e89c8a0-aae8-4b0d-b945-cb84695dd70c
+		lineageTag: 9b169f02-fd8e-4208-96b9-d3269c3f879c
 		summarizeBy: none
 		sourceColumn: age_to
 
@@ -46,7 +46,7 @@ table labour_sex_age
 	column population
 		dataType: double
 		formatString: #,0
-		lineageTag: a6a6cb95-ce96-4343-b4dd-7dbed29e2f46
+		lineageTag: e062550b-afe5-4e23-9a20-5056e9499b3d
 		summarizeBy: none
 		sourceColumn: population
 
@@ -55,7 +55,7 @@ table labour_sex_age
 	column labour_force
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 4db00c74-07a5-4754-9c37-fa460c510a0b
+		lineageTag: 84681caa-bc0c-4de8-a592-ea79a9fb1975
 		summarizeBy: none
 		sourceColumn: labour_force
 
@@ -64,7 +64,7 @@ table labour_sex_age
 	column employed
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 0eed525e-65c4-47a7-b219-5c0f7b08dd1e
+		lineageTag: b4096e43-4b87-47a2-9365-e99da8134642
 		summarizeBy: none
 		sourceColumn: employed
 
@@ -73,7 +73,7 @@ table labour_sex_age
 	column unemployed
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 51efdb4b-df81-46c1-8575-6adce7c0f3f7
+		lineageTag: 46541337-16b7-45fb-9ce6-a74abbb1c298
 		summarizeBy: none
 		sourceColumn: unemployed
 
@@ -81,7 +81,7 @@ table labour_sex_age
 
 	column age_label
 		dataType: string
-		lineageTag: c15020aa-0bb5-4133-b4df-d817d947433f
+		lineageTag: 42de72c8-c8b5-4cc9-ae70-6d2d85e49c7a
 		summarizeBy: none
 		sourceColumn: age_label
 
@@ -90,7 +90,7 @@ table labour_sex_age
 	column employment_rate_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 3e40c6ae-d0be-4234-a305-2b328b88e4ad
+		lineageTag: a23d766b-cf9a-43b4-8c80-7ee50f6f0e31
 		summarizeBy: none
 		sourceColumn: employment_rate_pct
 
@@ -99,7 +99,7 @@ table labour_sex_age
 	column activity_rate_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 10992ddc-94e0-43e9-aa5f-da16ff3da83c
+		lineageTag: 5dc4ee58-8416-41c4-b8b2-a67849b3bf93
 		summarizeBy: none
 		sourceColumn: activity_rate_pct
 
@@ -108,7 +108,7 @@ table labour_sex_age
 	column unemployment_rate_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 275a508e-81d8-4c4f-b602-41e24b5b2cfd
+		lineageTag: a1a4eec1-cc3d-4f33-b7a2-09418427ee86
 		summarizeBy: none
 		sourceColumn: unemployment_rate_pct
 
@@ -116,7 +116,7 @@ table labour_sex_age
 
 	column state_name
 		dataType: string
-		lineageTag: cf815e1c-de43-47d9-bb21-7ae0d208e1b8
+		lineageTag: 51602e2c-667c-4ac2-8aea-a451a5a11aa8
 		summarizeBy: none
 		sourceColumn: state_name
 
@@ -124,7 +124,7 @@ table labour_sex_age
 
 	column state_abbr
 		dataType: string
-		lineageTag: 69d47d52-511a-4991-a940-19b5e001b17f
+		lineageTag: 2af5056a-ad53-4768-a0be-64bb779df8d1
 		summarizeBy: none
 		sourceColumn: state_abbr
 

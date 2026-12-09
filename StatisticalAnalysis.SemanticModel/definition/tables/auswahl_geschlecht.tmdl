@@ -1,9 +1,9 @@
 table auswahl_geschlecht
-	lineageTag: 89f9b19a-0c8a-4061-b964-5da8c35950d3
+	lineageTag: c76fee71-4e0d-432c-a3d0-8b53a3d649dc
 
 	column Geschlecht
 		dataType: string
-		lineageTag: 56f7e032-659d-4ed7-859d-268f4026c932
+		lineageTag: 9d82141c-04af-4a96-9081-ff655fb49a0e
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Geschlecht]
@@ -11,7 +11,7 @@ table auswahl_geschlecht
 
 	column Code
 		dataType: string
-		lineageTag: 16e4700c-f1bb-4404-a72e-7fc29e187774
+		lineageTag: 7841bc88-8be8-4528-b59b-7d3d89926c8e
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Code]
@@ -19,7 +19,7 @@ table auswahl_geschlecht
 
 	column Sortierung
 		dataType: int64
-		lineageTag: 22c20779-9f4e-4245-87ae-a8d1e2c8a5c0
+		lineageTag: 57ace3b5-7586-490e-ad2a-ec7655fd74be
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Sortierung]

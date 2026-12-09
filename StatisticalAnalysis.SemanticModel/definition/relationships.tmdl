@@ -1,35 +1,35 @@
-relationship 3b172676-d6ab-4bf6-b799-6d1b02d94396
+relationship 731ac9f0-21c1-4d9b-85a9-0f665408ccf7
 	fromColumn: kpi_state_year.state_code
 	toColumn: dim_state.state_code
 
-relationship 7d4fe67d-0003-4899-95e5-2254bda38ef2
+relationship 08f6e467-1d7e-41a9-a8fb-c8c1ffda1342
 	fromColumn: kpi_state_year.year
 	toColumn: dim_year.year
 
-relationship 1cce066a-505f-4c82-b630-d903a4146c80
+relationship 18f3b246-051d-4e3b-90c3-7350843a1494
 	fromColumn: kpi_long.state_code
 	toColumn: dim_state.state_code
 
-relationship 6c0421bc-72f8-451c-922f-6e77f69857d8
+relationship 3fdb0a1f-542e-451f-a937-b69e73b6bd82
 	fromColumn: kpi_long.kpi_key
 	toColumn: dim_kpi.kpi_key
 
-relationship e757134f-a522-4a47-bb07-1dd2688a204d
+relationship 55acfe1b-caad-4d68-a9c0-ab2c7fec2257
 	fromColumn: kpi_long.year
 	toColumn: dim_year.year
 
-relationship 733c1037-1223-4a69-b739-80b86b7a5ef6
+relationship 391b3af3-5a8f-4c12-b345-7734589f37aa
 	fromColumn: age_distribution.year
 	toColumn: dim_year.year
 
-relationship eba5c67c-35bc-4e55-b966-6782c7d24ebb
+relationship 278a4af3-6ed9-411a-8bbb-378a6fe1d928
 	fromColumn: state_scorecard.kpi_key
 	toColumn: dim_kpi.kpi_key
 
-relationship d5ddd72b-be05-402f-a65a-5c67eb3486ce
+relationship 364b2bab-ab45-4f13-9a51-2366c70af808
 	fromColumn: gender_kpi.state_code
 	toColumn: dim_state.state_code
 
-relationship b110c6d8-5001-479b-805b-f4f03acf3cbc
+relationship 7f5c85f8-fc1f-4301-bdd7-13f0580bad63
 	fromColumn: gender_kpi.year
 	toColumn: dim_year.year

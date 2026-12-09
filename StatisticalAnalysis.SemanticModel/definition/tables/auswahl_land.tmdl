@@ -1,23 +1,23 @@
 table auswahl_land
-	lineageTag: 4b1f00bc-64ef-477d-a087-ac0b1de2e73b
+	lineageTag: 9f228e0b-cd41-410a-96c7-0a8142e16f1f
 
 	column Bundesland
 		dataType: string
-		lineageTag: 579d2723-67c4-4dc9-b23c-8ab437946525
+		lineageTag: e968b744-6d13-4f30-a449-9b0839c8f95c
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Bundesland]
 
 	column Code
 		dataType: string
-		lineageTag: dae3bb04-a408-4234-8a18-da078f13c027
+		lineageTag: e4fbdedc-af2f-4ca4-8b1c-f7f94fbd4b9a
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Code]
 
 	column Sortierung
 		dataType: int64
-		lineageTag: 0bdfa4fd-87e3-41e1-93cb-5bca0c26dc0d
+		lineageTag: 1ac837a9-97d7-4364-872b-1502d0448f83
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Sortierung]

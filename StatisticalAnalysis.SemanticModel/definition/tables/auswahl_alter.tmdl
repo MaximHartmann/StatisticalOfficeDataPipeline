@@ -1,9 +1,9 @@
 table auswahl_alter
-	lineageTag: 57458fd3-591e-4e56-8a55-2fbe86879b90
+	lineageTag: 7814269e-0a98-450c-9de9-4cf784a9316e
 
 	column Altersgruppe
 		dataType: string
-		lineageTag: 11a997eb-f1de-44fc-a3d7-2345ed5c8b32
+		lineageTag: 62be45ca-fb78-4bb8-aadc-ea7b2abc5154
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Altersgruppe]
@@ -11,14 +11,14 @@ table auswahl_alter
 
 	column Alter
 		dataType: int64
-		lineageTag: c5e164cc-4dcd-4c37-91c5-cc79597829d0
+		lineageTag: 4f54cce0-988b-4271-a8fc-706bcea3b29b
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Alter]
 
 	column AlterBis
 		dataType: int64
-		lineageTag: 3434ae0d-1282-48a4-bcc1-a9a4012410d5
+		lineageTag: a95962f1-fca2-470a-b470-241eabc25d17
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [AlterBis]

@@ -21,10 +21,13 @@ RP = os.path.join(OUT, f"{NAME}.Report")
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
 
 # dark palette
-BW, DE, OTHER = "#3B9BFF", "#FF9F43", "#3A4A63"
-PAGE_BG, CARD_BG, CARD_ALT, HEADER_BG, HOVER = "#0B1220", "#141D2E", "#18233A", "#0F1830", "#1E2B44"
-TEXT, MUTED, FAINT, GRID, BORDER = "#E6EDF7", "#8FA3BF", "#5B6E8C", "#22304A", "#24324D"
-GOOD, BAD, MID = "#2EC4A6", "#FF6B6B", "#5B6E8C"
+# "Graphit & Petrol": neutral dark greys, selected state petrol, Germany amber
+BW, DE, OTHER = "#14B8A6", "#F5A524", "#3A4048"
+PAGE_BG, CARD_BG, CARD_ALT, HEADER_BG, HOVER = "#121417", "#1C1F24", "#212429", "#16181C", "#2A2E35"
+TEXT, MUTED, FAINT, GRID, BORDER = "#ECEEF1", "#9BA3AE", "#646C77", "#2A2E35", "#2E333A"
+GOOD, BAD, MID = "#4ADE80", "#F87171", "#646C77"
+ON_ACCENT = "#0B1F1C"            # text on petrol (selected navigation button)
+RADIUS = 3                       # corner radius of cards and buttons
 
 def gid():
     return str(uuid.uuid4())
@@ -626,7 +629,7 @@ class Page:
             {"properties": {key: color(hover)}, "selector": {"id": "hover"}},
             {"properties": {key: color(selected)}, "selector": {"id": "selected"}}]
         fill = [{"properties": {"show": TRUE}}] + states("fillColor", CARD_BG, HOVER, BW)
-        text = [{"properties": {"show": TRUE, "fontSize": num(9), "fontFamily": s("Segoe UI Semibold")}}] + states("fontColor", MUTED, TEXT, "#FFFFFF")
+        text = [{"properties": {"show": TRUE, "fontSize": num(9), "fontFamily": s("Segoe UI Semibold")}}] + states("fontColor", MUTED, TEXT, ON_ACCENT)
         # state selection, synced across all pages (default: Baden-Württemberg)
         land_default = {"filter": {"Version": 2, "From": [{"Name": "a", "Entity": "auswahl_land", "Type": 0}],
                                    "Where": [{"Condition": {"In": {
@@ -646,8 +649,8 @@ class Page:
         nav_x = 628
         self.add("nav_" + self.name, "pageNavigator", nav_x, 14, CW - MX - nav_x, 36,
                  objects={"fill": fill, "text": text,
-                          "outline": [{"properties": {"show": TRUE, "roundEdge": num(8)}}] + states("lineColor", BORDER, BW, BW),
-                          "shape": props(tileShape=s("rectangleRounded"), roundEdge=num(8))},
+                          "outline": [{"properties": {"show": TRUE, "roundEdge": num(RADIUS)}}] + states("lineColor", BORDER, BW, BW),
+                          "shape": props(tileShape=s("rectangleRounded"), roundEdge=num(RADIUS))},
                  vco={"background": props(show=FALSE), "border": props(show=FALSE), "dropShadow": props(show=FALSE),
                       "title": props(show=FALSE), "visualHeader": props(show=FALSE),
                       "padding": props(top=num(0), bottom=num(0), left=num(0), right=num(0))},
@@ -739,7 +742,7 @@ def page_filter(name, entity, prop, literal):
 
 ROW1 = TOP + 110 + GAP          # first chart row below the tiles (198)
 FULL_H = BOTTOM - ROW1          # 492
-W_COL, M_COL = "#B48CFF", "#2EC4A6"   # women / men
+W_COL, M_COL = "#C084FC", "#60A5FA"   # women / men
 
 # ---------------------------------------------------------------- Page 1: Überblick
 p1 = Page("ueberblick", "Überblick", "Länderprofil", "GENESIS-Online (Destatis) · Databricks Bronze → Silver → Gold")
@@ -777,7 +780,7 @@ p1.add("tbl_scorecard", "tableEx", tx, ROW1, tw, FULL_H,
                 "columnWidth": [{"properties": {"value": num(wd)}, "selector": {"metadata": ref(f)}} for f, _, wd in sc_cols]})
 
 # ---------------------------------------------------------------- Page 2: Ländervergleich
-p2 = Page("laendervergleich", "Vergleich", "Ländervergleich", "Kennzahl und Jahr wählen · Auswahl blau, Deutschland orange")
+p2 = Page("laendervergleich", "Vergleich", "Ländervergleich", "Kennzahl und Jahr wählen · Auswahl petrol, Deutschland bernstein")
 slicer_objs = lambda header: {"data": props(mode=s("Dropdown")),
                               "selection": props(singleSelect=TRUE),
                               "header": props(show=TRUE, text=s(header), fontSize=num(10), fontColor=color(MUTED)),
@@ -869,7 +872,7 @@ p6.visuals[-1]["visual"]["objects"]["categoryAxis"][0]["properties"]["start"] = 
 rx6 = MX + lw6 + GAP
 tb = p6.add("bar_t_ranking", "clusteredBarChart", rx6, R6, CW - MX - rx6, BOTTOM - R6,
             roles={"Category": [(col("dim_state", "state_name"), "Bundesland")], "Y": [(meas("Wert (Länder)"), "Wert")]},
-            title=meas("Titel Ranking"), subtitle="Ausgewähltes Land blau hervorgehoben",
+            title=meas("Titel Ranking"), subtitle="Ausgewähltes Land farbig hervorgehoben",
             objects=bar_highlight_objects(), sort=(meas("Wert (Länder)"), "Descending"))
 p6.interactions = [{"source": tb, "target": t, "type": "NoFilter"} for t in (tt, tl, "card_t_land", "card_t_de", "card_t_rang")]
 
@@ -936,7 +939,7 @@ p5.add("col_le_gap_laender", "clusteredColumnChart", rx5, ROW1 + gh5 + GAP, rw5,
               "Y": [(meas("Lebenserwartung Vorsprung Frauen (Länder)"), "Vorsprung der Frauen (Jahre)")],
               "Tooltips": [(meas("Bundesland Name"), "Bundesland")]},
        title="Lebenserwartung: Vorsprung der Frauen gegenüber Männern (Jahre) je Land",
-       subtitle="Aktuelles Jahr · ausgewähltes Land blau hervorgehoben",
+       subtitle="Aktuelles Jahr · ausgewähltes Land farbig hervorgehoben",
        sort=(meas("Lebenserwartung Vorsprung Frauen (Länder)"), "Descending"),
        objects={**bar_highlight_objects()})
 p5.visuals[-1]["visual"]["objects"]["labels"][0]["properties"]["labelPrecision"] = num(1)
@@ -959,7 +962,7 @@ p4.add("scatter_bip_alq", "scatterChart", gx[0], r2y, gw, BOTTOM - r2y,
        title="Wirtschaftskraft vs. Arbeitslosigkeit", subtitle="Aktuelles Jahr · Blasengröße = Einwohner · Mauszeiger auf Blase zeigt das Land",
        objects={"categoryLabels": props(show=TRUE, color=color(TEXT), fontSize=num(9)),
                 **legend(), **axes(cat_titles=True),
-                "dataPoint": [region_color("West", "#2EC4A6"), region_color("Ost", "#B48CFF"), region_color("Stadtstaat", "#FFD166")]})
+                "dataPoint": [region_color("West", "#60A5FA"), region_color("Ost", "#C084FC"), region_color("Stadtstaat", "#FACC15")]})
 p4.visuals[-1]["visual"]["objects"]["valueAxis"][0]["properties"].update(start=num(0), end={"expr": meas("Achse ALQ Max")})
 p4.land_de("col_inflation", "Inflationsrate", gx[1], r2y, gw, BOTTOM - r2y, "Inflationsrate (%)", vtype="clusteredColumnChart")
 
@@ -1014,12 +1017,12 @@ p7.visuals[-1]["visual"]["objects"]["labels"][0]["properties"].update(labelPreci
 
 # ---------------------------------------------------------------- dark theme + report files
 THEME = {
-    "name": "BW Statistik Dark",
-    "dataColors": [BW, DE, GOOD, "#B48CFF", "#FFD166", "#5BC0EB", BAD, "#8FA3BF"],
+    "name": "Statistik Graphit",
+    "dataColors": [BW, DE, "#60A5FA", "#C084FC", "#FACC15", GOOD, BAD, MUTED],
     "foreground": TEXT, "foregroundNeutralSecondary": MUTED, "foregroundNeutralTertiary": FAINT,
     "background": CARD_BG, "backgroundLight": CARD_ALT, "backgroundNeutral": HOVER,
-    "tableAccent": BW, "good": GOOD, "neutral": "#FFD166", "bad": BAD,
-    "maximum": BW, "center": HOVER, "minimum": BAD, "hyperlink": BW, "visitedHyperlink": "#B48CFF",
+    "tableAccent": BW, "good": GOOD, "neutral": "#FACC15", "bad": BAD,
+    "maximum": BW, "center": HOVER, "minimum": BAD, "hyperlink": BW, "visitedHyperlink": "#C084FC",
     "textClasses": {
         "title": {"fontFace": "Segoe UI Semibold", "fontSize": 11, "color": TEXT},
         "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 22, "color": TEXT},
@@ -1030,8 +1033,9 @@ THEME = {
     "visualStyles": {
         "*": {"*": {
             "background": [{"show": True, "color": {"solid": {"color": CARD_BG}}, "transparency": 0}],
-            "border": [{"show": True, "color": {"solid": {"color": BORDER}}, "radius": 10}],
-            "dropShadow": [{"show": False}],
+            "border": [{"show": False, "color": {"solid": {"color": BORDER}}, "radius": RADIUS}],
+            "dropShadow": [{"show": True, "color": {"solid": {"color": "#000000"}}, "position": "Outer", "preset": "Custom",
+                            "shadowSpread": 0, "shadowBlur": 10, "angle": 90, "shadowDistance": 2, "transparency": 55}],
             "title": [{"show": True, "fontColor": {"solid": {"color": TEXT}}, "fontSize": 11, "fontFamily": "Segoe UI Semibold"}],
             "subTitle": [{"fontColor": {"solid": {"color": MUTED}}, "fontSize": 9}],
             "padding": [{"top": 10, "bottom": 10, "left": 12, "right": 12}],
@@ -1072,7 +1076,7 @@ def build_report():
     shared = os.path.join(RP, "StaticResources", "SharedResources", "BaseThemes", f"{BASE_THEME}.json")
     os.makedirs(os.path.dirname(shared), exist_ok=True)
     shutil.copyfile(os.path.join(BASE_THEMES, f"{BASE_THEME}.json"), shared)
-    theme_file = "BW_Statistik_Dark.json"
+    theme_file = "Statistik_Graphit.json"
     write(os.path.join(RP, "StaticResources", "RegisteredResources", theme_file), THEME)
     write(os.path.join(d, "report.json"), {
         "$schema": f"{SCHEMA}/report/1.3.0/schema.json",

@@ -1,9 +1,9 @@
 table kpi_state_year
-	lineageTag: 60f09a14-9122-4dc1-8e0f-de8d3ec07757
+	lineageTag: 6a11c64b-81a6-4842-b3f1-6cc24c6f8010
 
 	column state_code
 		dataType: string
-		lineageTag: 6f9b34a0-53c9-4582-8f21-08f98be12256
+		lineageTag: 5727e2ca-6154-4e9e-b2f3-5b0d9fd360a2
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -11,7 +11,7 @@ table kpi_state_year
 
 	column state_name
 		dataType: string
-		lineageTag: 3edeee6c-eb64-4a8b-a344-d9964eeced2e
+		lineageTag: c6277e81-a661-4ee6-a232-d480e407a7af
 		summarizeBy: none
 		sourceColumn: state_name
 
@@ -19,7 +19,7 @@ table kpi_state_year
 
 	column state_abbr
 		dataType: string
-		lineageTag: f01aba73-63f8-4c7e-9e77-941cf86f43e4
+		lineageTag: afa1900c-86ce-4e2d-ac4f-4ea40fd19fd7
 		summarizeBy: none
 		sourceColumn: state_abbr
 
@@ -27,7 +27,7 @@ table kpi_state_year
 
 	column is_bw
 		dataType: boolean
-		lineageTag: 5f459142-dba0-4df9-8dec-468a2d0a7c4d
+		lineageTag: 563dd76c-f88f-4d7c-abfd-1cf8bdc366b2
 		summarizeBy: none
 		sourceColumn: is_bw
 
@@ -35,7 +35,7 @@ table kpi_state_year
 
 	column year
 		dataType: int64
-		lineageTag: 23cbb957-41be-411d-94de-e328a20212d5
+		lineageTag: f94bc1cf-001d-424d-984d-08b67268fed4
 		summarizeBy: none
 		sourceColumn: year
 
@@ -44,7 +44,7 @@ table kpi_state_year
 	column population
 		dataType: double
 		formatString: #,0
-		lineageTag: 74e67d30-8ac1-4096-bc58-42d4f5d724f3
+		lineageTag: f243d810-36d6-4f79-b3fd-2b2c0a4d5642
 		summarizeBy: none
 		sourceColumn: population
 
@@ -53,7 +53,7 @@ table kpi_state_year
 	column births
 		dataType: double
 		formatString: #,0.00
-		lineageTag: bcecccd1-4720-4824-a2e4-7d1e8ae1c996
+		lineageTag: 6e8c8e8e-a3f3-41e1-a4e6-9fc3a1b5f55a
 		summarizeBy: none
 		sourceColumn: births
 
@@ -62,7 +62,7 @@ table kpi_state_year
 	column deaths
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 23f37c88-7a54-4b6c-825b-a82044f8fef6
+		lineageTag: 4fde3ce7-e78f-4b27-b2bb-bf5ab8fad390
 		summarizeBy: none
 		sourceColumn: deaths
 
@@ -71,7 +71,7 @@ table kpi_state_year
 	column immigration
 		dataType: double
 		formatString: #,0.00
-		lineageTag: a268433f-0ee0-477d-a333-35cf0dedf85e
+		lineageTag: 10804965-9764-4bcc-b601-07879eb0d342
 		summarizeBy: none
 		sourceColumn: immigration
 
@@ -80,7 +80,7 @@ table kpi_state_year
 	column emigration
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 16248bae-1ffc-4feb-98ab-133ee9eace7e
+		lineageTag: 44fd988c-9aa4-4c3f-803c-5e082040f771
 		summarizeBy: none
 		sourceColumn: emigration
 
@@ -89,7 +89,7 @@ table kpi_state_year
 	column net_migration
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 3122f50a-3a49-4635-8935-41fb936611d5
+		lineageTag: 6eb56426-1629-410d-b730-aeec22c9b415
 		summarizeBy: none
 		sourceColumn: net_migration
 
@@ -98,7 +98,7 @@ table kpi_state_year
 	column unemployed
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 4fcb7a06-37ff-4707-a95a-1be3a3c7c170
+		lineageTag: ec3da5b1-024c-4c80-8e00-56cb505fc7bf
 		summarizeBy: none
 		sourceColumn: unemployed
 
@@ -107,7 +107,7 @@ table kpi_state_year
 	column vacancies
 		dataType: double
 		formatString: #,0.00
-		lineageTag: a2eaf2a0-f08e-4185-a4a1-cb902c1d5b12
+		lineageTag: 5933658c-f898-4b14-a91e-99b64f395c40
 		summarizeBy: none
 		sourceColumn: vacancies
 
@@ -116,7 +116,7 @@ table kpi_state_year
 	column unemployment_rate_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 36c730f4-4ad1-44d0-996b-252cbefe59e5
+		lineageTag: 602f35fc-111f-4752-afb2-a9915df12ada
 		summarizeBy: none
 		sourceColumn: unemployment_rate_pct
 
@@ -125,7 +125,7 @@ table kpi_state_year
 	column gdp_mio_eur
 		dataType: double
 		formatString: #,0
-		lineageTag: b68c86db-7664-4ee2-a5b9-a902dcb10790
+		lineageTag: 044ab0a3-1f44-43d9-9d02-c0037c787c77
 		summarizeBy: none
 		sourceColumn: gdp_mio_eur
 
@@ -134,7 +134,7 @@ table kpi_state_year
 	column cpi_2020_100
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 88a88aae-5c3d-4d7f-9a91-25f80d2450b8
+		lineageTag: be63e5d0-c51f-48ac-930b-2383eb4668d1
 		summarizeBy: none
 		sourceColumn: cpi_2020_100
 
@@ -143,7 +143,7 @@ table kpi_state_year
 	column arrivals
 		dataType: double
 		formatString: #,0.00
-		lineageTag: ddafab0e-4cbc-48ad-8b1a-9e392ba9d397
+		lineageTag: 5a9ce124-092d-44a6-ae6d-f3d6178bebe9
 		summarizeBy: none
 		sourceColumn: arrivals
 
@@ -152,7 +152,7 @@ table kpi_state_year
 	column overnight_stays
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 243d37d9-0883-4ea6-a2ca-9aa516e254ec
+		lineageTag: 09caba49-33c4-42d8-93a0-bf389b0f252a
 		summarizeBy: none
 		sourceColumn: overnight_stays
 
@@ -161,7 +161,7 @@ table kpi_state_year
 	column road_casualties
 		dataType: double
 		formatString: #,0.00
-		lineageTag: e41247d1-e3fc-45e0-aaaf-b2580777ce9d
+		lineageTag: 7c39c0c8-9cda-4afa-b9e7-1246bb0476e1
 		summarizeBy: none
 		sourceColumn: road_casualties
 
@@ -170,7 +170,7 @@ table kpi_state_year
 	column road_deaths
 		dataType: double
 		formatString: #,0.00
-		lineageTag: cfa13691-79c6-44f1-a8bc-629662853835
+		lineageTag: f36bf10b-606c-43b2-bd16-476ab2d3cbfd
 		summarizeBy: none
 		sourceColumn: road_deaths
 
@@ -179,7 +179,7 @@ table kpi_state_year
 	column cars
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 2544e3e4-1b63-42df-9f1c-23182f54f86a
+		lineageTag: 0a7ad431-3d3c-42f7-924a-07fbf4ab15c5
 		summarizeBy: none
 		sourceColumn: cars
 
@@ -188,7 +188,7 @@ table kpi_state_year
 	column motor_vehicles
 		dataType: double
 		formatString: #,0.00
-		lineageTag: d1ce9461-0753-4c8c-874f-569f3cbd74fc
+		lineageTag: 231e5127-1710-45d5-aeb5-9cf14eccfa66
 		summarizeBy: none
 		sourceColumn: motor_vehicles
 
@@ -197,7 +197,7 @@ table kpi_state_year
 	column life_exp_male
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 0b98718a-4e10-4e12-a547-dd57ae824a9e
+		lineageTag: a70c8591-2390-4189-9263-077b45338a73
 		summarizeBy: none
 		sourceColumn: life_exp_male
 
@@ -206,7 +206,7 @@ table kpi_state_year
 	column life_exp_female
 		dataType: double
 		formatString: #,0.00
-		lineageTag: f8684f71-2d40-43f4-aac1-f7e81ccaea49
+		lineageTag: 31e70663-c9aa-4665-a5af-93fc55bac013
 		summarizeBy: none
 		sourceColumn: life_exp_female
 
@@ -215,7 +215,7 @@ table kpi_state_year
 	column pop_under18
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 67d95b84-a716-40f9-be17-63f3bf7fbc66
+		lineageTag: 31e2ff79-5f9a-4f72-bbe5-3f1150f8319b
 		summarizeBy: none
 		sourceColumn: pop_under18
 
@@ -224,7 +224,7 @@ table kpi_state_year
 	column pop_20_64
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 25bb8e67-bd90-4bcc-bec0-c9e87174c2c3
+		lineageTag: da09b37a-80ed-4eb4-8f4c-2fa5843a1ee9
 		summarizeBy: none
 		sourceColumn: pop_20_64
 
@@ -233,7 +233,7 @@ table kpi_state_year
 	column pop_65plus
 		dataType: double
 		formatString: #,0.00
-		lineageTag: cf8f7b83-34e6-4b35-8d9e-d9a59ac4e266
+		lineageTag: 3bbb778a-6979-42cb-9cbd-7138e2634109
 		summarizeBy: none
 		sourceColumn: pop_65plus
 
@@ -242,7 +242,7 @@ table kpi_state_year
 	column pop_80plus
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 6ee17f78-9535-486e-b022-703dc4502ef3
+		lineageTag: e37eeac1-261c-419a-98cd-9a0cc77d8c28
 		summarizeBy: none
 		sourceColumn: pop_80plus
 
@@ -251,7 +251,7 @@ table kpi_state_year
 	column area_km2
 		dataType: double
 		formatString: #,0
-		lineageTag: f72abcce-d6e9-4802-84f9-898382828eb5
+		lineageTag: 052926cc-08f5-4112-9094-847ee4ef423c
 		summarizeBy: none
 		sourceColumn: area_km2
 
@@ -260,7 +260,7 @@ table kpi_state_year
 	column earn_hourly_eur
 		dataType: double
 		formatString: #,0.00
-		lineageTag: b811a931-9f4f-4748-adb7-3214ee5a2861
+		lineageTag: 230ac384-9182-4edb-afd5-6e5d05086ae7
 		summarizeBy: none
 		sourceColumn: earn_hourly_eur
 
@@ -269,7 +269,7 @@ table kpi_state_year
 	column earn_hourly_w
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 64007daf-fe4c-4edd-ab83-cbb8312fcfa7
+		lineageTag: 6ba379c5-dbd0-45f4-b315-7be28a49b62e
 		summarizeBy: none
 		sourceColumn: earn_hourly_w
 
@@ -278,7 +278,7 @@ table kpi_state_year
 	column earn_hourly_m
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 60db7daa-7226-4f88-bd8d-dbc91d206d12
+		lineageTag: 93b0acb0-7da7-4b24-8fa7-94cb35a3ac0a
 		summarizeBy: none
 		sourceColumn: earn_hourly_m
 
@@ -287,7 +287,7 @@ table kpi_state_year
 	column gender_pay_gap_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 34319c04-e526-4961-b9f5-f19f6214c686
+		lineageTag: cc17cce4-0e21-4b00-b2bf-ce0dedf525db
 		summarizeBy: none
 		sourceColumn: gender_pay_gap_pct
 
@@ -296,7 +296,7 @@ table kpi_state_year
 	column low_wage_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: bec2374b-3317-4f7e-8f20-11ab784c95ef
+		lineageTag: 3ac49c5e-f4a4-405f-b60e-89baf2a7bd36
 		summarizeBy: none
 		sourceColumn: low_wage_share_pct
 
@@ -305,7 +305,7 @@ table kpi_state_year
 	column real_wage_change_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 8b4d849e-bb18-48d6-824c-239cf7390c8c
+		lineageTag: f0dd1b7f-ec7d-4e3b-be1d-2daa2cbb8608
 		summarizeBy: none
 		sourceColumn: real_wage_change_pct
 
@@ -314,7 +314,7 @@ table kpi_state_year
 	column employment_rate_15_64_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 93214184-2ac1-44c1-a753-8f2fdaf76a0f
+		lineageTag: df6add39-ef56-45df-b976-c9b5831ff1ee
 		summarizeBy: none
 		sourceColumn: employment_rate_15_64_pct
 
@@ -323,7 +323,7 @@ table kpi_state_year
 	column employment_rate_w_15_64_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 22685e14-8ae3-4955-850f-98fa0678db1d
+		lineageTag: 52aa9f0e-6e6e-4ffe-a6e9-e0f16dce90d7
 		summarizeBy: none
 		sourceColumn: employment_rate_w_15_64_pct
 
@@ -332,7 +332,7 @@ table kpi_state_year
 	column employment_rate_m_15_64_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 7cbb8898-bd8d-4961-80c7-214fb49df4e7
+		lineageTag: cee0c974-cf1c-4f05-81f7-69014d106f02
 		summarizeBy: none
 		sourceColumn: employment_rate_m_15_64_pct
 
@@ -341,7 +341,7 @@ table kpi_state_year
 	column population_growth_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: c7db29b9-467a-49d6-b27c-e5562d7381d0
+		lineageTag: 3a419c4b-3ec8-44b1-9ea3-9f727cdc6d99
 		summarizeBy: none
 		sourceColumn: population_growth_pct
 
@@ -350,7 +350,7 @@ table kpi_state_year
 	column population_density
 		dataType: double
 		formatString: #,0.00
-		lineageTag: feb53663-8336-4bf5-b3ea-79a68338c884
+		lineageTag: 2124e810-2ba4-427a-a28c-b54b1cb63e60
 		summarizeBy: none
 		sourceColumn: population_density
 
@@ -359,7 +359,7 @@ table kpi_state_year
 	column share_under18_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: d10d3c4a-4261-4c51-bf77-2831853967b2
+		lineageTag: 5d51a04d-ed13-4a3d-a1aa-24706d0f5e6d
 		summarizeBy: none
 		sourceColumn: share_under18_pct
 
@@ -368,7 +368,7 @@ table kpi_state_year
 	column share_65plus_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 1ba9cb0c-5a73-46b9-816d-e2bf6b26811b
+		lineageTag: 1a8c648b-fd53-432a-aa9d-acffb2746c85
 		summarizeBy: none
 		sourceColumn: share_65plus_pct
 
@@ -377,7 +377,7 @@ table kpi_state_year
 	column share_80plus_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 04387819-ffb0-4024-84b7-1e316f54468d
+		lineageTag: 055ecc1f-b817-4c64-94fb-3f3cb6b350aa
 		summarizeBy: none
 		sourceColumn: share_80plus_pct
 
@@ -386,7 +386,7 @@ table kpi_state_year
 	column old_age_dependency
 		dataType: double
 		formatString: #,0.00
-		lineageTag: ad7d0e04-6183-466e-bc24-2322e526b4af
+		lineageTag: 0f214cbd-bd00-4628-9241-14d2647441cc
 		summarizeBy: none
 		sourceColumn: old_age_dependency
 
@@ -395,7 +395,7 @@ table kpi_state_year
 	column youth_dependency
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 6bcf9203-3ebd-45bd-8081-96195dc21a9a
+		lineageTag: f40a4d12-f05a-4182-ad3d-a6ea50a31676
 		summarizeBy: none
 		sourceColumn: youth_dependency
 
@@ -404,7 +404,7 @@ table kpi_state_year
 	column average_age
 		dataType: double
 		formatString: #,0.00
-		lineageTag: af20f81f-88b5-4392-bff3-50c048ffbd02
+		lineageTag: 3f6f05e2-8c9c-4e09-9474-5e71bfbaf561
 		summarizeBy: none
 		sourceColumn: average_age
 
@@ -413,7 +413,7 @@ table kpi_state_year
 	column births_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 3e93ab1f-ac6f-4cae-aecf-855a2263a009
+		lineageTag: c617e059-65a5-4cdf-90aa-5d6a45e1c774
 		summarizeBy: none
 		sourceColumn: births_per_1000
 
@@ -422,7 +422,7 @@ table kpi_state_year
 	column deaths_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 64f6fd1c-f92d-4dc4-b4a1-7cdf1129542b
+		lineageTag: aecd6e32-6c37-4041-9e18-addb06557b05
 		summarizeBy: none
 		sourceColumn: deaths_per_1000
 
@@ -431,7 +431,7 @@ table kpi_state_year
 	column natural_balance_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 1e221bc4-dc6a-47ec-b4c6-67c80f2bbed1
+		lineageTag: 61a3423f-0a6d-45be-8491-28c897c986a4
 		summarizeBy: none
 		sourceColumn: natural_balance_per_1000
 
@@ -440,7 +440,7 @@ table kpi_state_year
 	column net_migration_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 5815c7f8-68f3-4e5e-bc26-7ab4f7c2b004
+		lineageTag: f358937e-6c4f-4479-a022-79dd5575fff5
 		summarizeBy: none
 		sourceColumn: net_migration_per_1000
 
@@ -449,7 +449,7 @@ table kpi_state_year
 	column vacancies_per_100_unemployed
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 6e87932f-2d44-47f1-802d-2d8b687bfc9a
+		lineageTag: 52eedc3c-e2dc-4039-a4ab-30c40fafcde8
 		summarizeBy: none
 		sourceColumn: vacancies_per_100_unemployed
 
@@ -458,7 +458,7 @@ table kpi_state_year
 	column gdp_per_capita_eur
 		dataType: double
 		formatString: #,0 €
-		lineageTag: ee794f77-b275-432d-af5a-2bdf45b3f34b
+		lineageTag: 6d60a8ef-4e6a-44d7-9895-956da72e1e18
 		summarizeBy: none
 		sourceColumn: gdp_per_capita_eur
 
@@ -467,7 +467,7 @@ table kpi_state_year
 	column gdp_growth_nominal_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 77f1e05b-ed95-4741-9781-af104b71f418
+		lineageTag: 73788ab1-3232-4c79-b759-7c6b23a10f99
 		summarizeBy: none
 		sourceColumn: gdp_growth_nominal_pct
 
@@ -476,7 +476,7 @@ table kpi_state_year
 	column inflation_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: be7628f7-5064-4321-9437-593f0aa475d4
+		lineageTag: f450a55f-7ab5-44be-955d-58dbbd490a61
 		summarizeBy: none
 		sourceColumn: inflation_pct
 
@@ -485,7 +485,7 @@ table kpi_state_year
 	column overnight_stays_per_capita
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 2a2ae78c-35a6-4124-80fd-5492a92cd648
+		lineageTag: 3bd5f41c-d9b9-40a9-b733-726c15ceb1c2
 		summarizeBy: none
 		sourceColumn: overnight_stays_per_capita
 
@@ -494,7 +494,7 @@ table kpi_state_year
 	column avg_stay_days
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 0611d304-3a53-4f1f-b633-39c2fa81fc21
+		lineageTag: 3ea4e50c-4d1c-4f35-b246-4ba023c58077
 		summarizeBy: none
 		sourceColumn: avg_stay_days
 
@@ -503,7 +503,7 @@ table kpi_state_year
 	column road_casualties_per_100k
 		dataType: double
 		formatString: #,0.00
-		lineageTag: fced3314-3dc8-40ca-b429-6798986dc142
+		lineageTag: 43578d9c-0bc3-4461-ad99-73f1d1e34336
 		summarizeBy: none
 		sourceColumn: road_casualties_per_100k
 
@@ -512,7 +512,7 @@ table kpi_state_year
 	column road_deaths_per_1m
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 37cb6e73-dc68-410d-9647-07a2e9c6a06f
+		lineageTag: a46c114d-a61f-49a2-a973-f3bb8c41554e
 		summarizeBy: none
 		sourceColumn: road_deaths_per_1m
 
@@ -521,7 +521,7 @@ table kpi_state_year
 	column cars_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 4b732bde-870b-4727-8c48-9d8986392ca7
+		lineageTag: dacf3e51-9f94-4552-b535-f5006d94e6b3
 		summarizeBy: none
 		sourceColumn: cars_per_1000
 
@@ -530,7 +530,7 @@ table kpi_state_year
 	column life_expectancy_avg
 		dataType: double
 		formatString: #,0.00
-		lineageTag: b5251e1b-9952-42e9-895e-462380b19c87
+		lineageTag: 43406306-8558-48d0-ac0f-7d4360bd72eb
 		summarizeBy: none
 		sourceColumn: life_expectancy_avg
 
@@ -539,7 +539,7 @@ table kpi_state_year
 	column living_space_per_capita
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 3115c028-e285-445a-aee7-535da5b09ac2
+		lineageTag: 47eb9b79-eb38-414a-a250-e1000f3b44c4
 		summarizeBy: none
 		sourceColumn: living_space_per_capita
 
@@ -548,7 +548,7 @@ table kpi_state_year
 	column dwellings_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 6a8535ff-e2f0-4e5b-bf12-6f8a09390e22
+		lineageTag: 399bc992-6139-4b8f-a549-812350026a61
 		summarizeBy: none
 		sourceColumn: dwellings_per_1000
 
@@ -557,7 +557,7 @@ table kpi_state_year
 	column permits_per_10000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 2291601b-45ad-40a0-bb01-2288d9363075
+		lineageTag: c20e0b03-5e82-48e8-a297-3b601bcb8ea8
 		summarizeBy: none
 		sourceColumn: permits_per_10000
 
@@ -566,7 +566,7 @@ table kpi_state_year
 	column no_cert_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: f04a632f-d3d4-4c37-b0c9-392bfb5dc0d5
+		lineageTag: 4dc07124-bb9f-4066-9495-bf468749cebb
 		summarizeBy: none
 		sourceColumn: no_cert_share_pct
 
@@ -575,7 +575,7 @@ table kpi_state_year
 	column abitur_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 6aaee2da-94d5-451e-b4d3-51e0cadfc9a3
+		lineageTag: d56b85d8-5952-4dc0-8d23-1b904ffaeb53
 		summarizeBy: none
 		sourceColumn: abitur_share_pct
 
@@ -584,7 +584,7 @@ table kpi_state_year
 	column students_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: dfec874f-369d-4265-861d-38461255f2e7
+		lineageTag: 6f929f18-f149-4cd7-a786-ea85199c3be4
 		summarizeBy: none
 		sourceColumn: students_per_1000
 
@@ -593,7 +593,7 @@ table kpi_state_year
 	column first_year_students_per_1000
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 2afaf13b-81e9-4965-bdb0-7d3cd615ad37
+		lineageTag: 146d2067-12d3-4428-8745-185d4fad9b4d
 		summarizeBy: none
 		sourceColumn: first_year_students_per_1000
 
@@ -602,7 +602,7 @@ table kpi_state_year
 	column female_students_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: d94b3d30-cb55-4d7b-a2bd-d6f75a1ebf04
+		lineageTag: b67213f2-6d84-44d6-9e33-85d577f9f539
 		summarizeBy: none
 		sourceColumn: female_students_share_pct
 
@@ -611,7 +611,7 @@ table kpi_state_year
 	column settlement_transport_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 1286a986-6b97-4819-ae31-d0eb37b6c34f
+		lineageTag: 5ed53a3d-d880-4b42-8637-2afc4ecf044f
 		summarizeBy: none
 		sourceColumn: settlement_transport_share_pct
 
@@ -620,7 +620,7 @@ table kpi_state_year
 	column settlement_area_per_capita_m2
 		dataType: double
 		formatString: #,0.00
-		lineageTag: de198b4d-042f-40d6-8e1a-7fc67dff4365
+		lineageTag: ce030ac4-db60-4476-ad5d-804d68e27133
 		summarizeBy: none
 		sourceColumn: settlement_area_per_capita_m2
 
@@ -629,7 +629,7 @@ table kpi_state_year
 	column forest_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 393c0685-fc02-4850-8133-2a53df9183e6
+		lineageTag: e35e6969-ee05-43d1-9904-d269f195a154
 		summarizeBy: none
 		sourceColumn: forest_share_pct
 
@@ -638,7 +638,7 @@ table kpi_state_year
 	column agriculture_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 84f90e95-7c24-492d-845b-72545f33ceab
+		lineageTag: b7b17144-f0b4-4246-ac5c-09014ba8a8de
 		summarizeBy: none
 		sourceColumn: agriculture_share_pct
 
@@ -647,7 +647,7 @@ table kpi_state_year
 	column cinema_visits_per_capita
 		dataType: double
 		formatString: #,0.00
-		lineageTag: d5af626e-6659-41d3-a32a-0d4bd2baddea
+		lineageTag: fb3233a1-a90e-4fa0-b3e9-6a56ae9f387b
 		summarizeBy: none
 		sourceColumn: cinema_visits_per_capita
 
@@ -656,7 +656,7 @@ table kpi_state_year
 	column museum_visits_per_capita
 		dataType: double
 		formatString: #,0.00
-		lineageTag: e6f1950e-c56f-44ac-9bc4-e444c1eb468d
+		lineageTag: a1f91f1e-eb24-4a16-9279-a4481eb0b6bf
 		summarizeBy: none
 		sourceColumn: museum_visits_per_capita
 
@@ -665,7 +665,7 @@ table kpi_state_year
 	column library_visits_per_capita
 		dataType: double
 		formatString: #,0.00
-		lineageTag: f9a0ea06-ae75-4e99-ae1e-e5126b78a15b
+		lineageTag: f42a7335-a5f6-4716-a473-4e1bc60f2243
 		summarizeBy: none
 		sourceColumn: library_visits_per_capita
 
@@ -674,7 +674,7 @@ table kpi_state_year
 	column cinema_screens_per_100k
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 3147d8c0-d1e2-4023-b4ae-334564139b42
+		lineageTag: c1f2a615-cce9-4c17-bc91-9d0ebf4a0ebd
 		summarizeBy: none
 		sourceColumn: cinema_screens_per_100k
 
@@ -683,7 +683,7 @@ table kpi_state_year
 	column pt_trips_per_capita
 		dataType: double
 		formatString: #,0.00
-		lineageTag: cb366227-acb7-4df7-8988-d14c5c18abd0
+		lineageTag: a3640159-3eb1-4155-a9e2-c94f7f16d65c
 		summarizeBy: none
 		sourceColumn: pt_trips_per_capita
 
@@ -692,7 +692,7 @@ table kpi_state_year
 	column pt_pkm_per_capita
 		dataType: double
 		formatString: #,0.00
-		lineageTag: e52ec701-d672-466a-b7fc-71594e44c042
+		lineageTag: 8c0223ab-3ec0-4d80-a789-45f8c7bf77f4
 		summarizeBy: none
 		sourceColumn: pt_pkm_per_capita
 
@@ -701,7 +701,7 @@ table kpi_state_year
 	column ev_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 570236e7-d888-41c1-82b3-fcb80729d45e
+		lineageTag: fcb5dd5f-a230-4a11-945a-4f8f7b2eaeb4
 		summarizeBy: none
 		sourceColumn: ev_share_pct
 
@@ -710,7 +710,7 @@ table kpi_state_year
 	column phev_share_pct
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 8dee7fb4-2e24-4c2a-9320-29470fbcb126
+		lineageTag: 7a987a8c-0c43-4f23-8802-24096c8d0d2b
 		summarizeBy: none
 		sourceColumn: phev_share_pct
 
@@ -719,7 +719,7 @@ table kpi_state_year
 	column rail_km_per_100km2
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 1a452695-ce32-4219-8c89-24015e6a39af
+		lineageTag: 7829620c-e0ac-4d3d-a453-0ab223d29ec2
 		summarizeBy: none
 		sourceColumn: rail_km_per_100km2
 
@@ -727,7 +727,7 @@ table kpi_state_year
 
 	column loaded_at
 		dataType: dateTime
-		lineageTag: d20e6544-a7d2-48f3-94d3-906317064a95
+		lineageTag: 52782420-4b86-4d26-b9d9-3013dd684038
 		summarizeBy: none
 		sourceColumn: loaded_at
 		isHidden

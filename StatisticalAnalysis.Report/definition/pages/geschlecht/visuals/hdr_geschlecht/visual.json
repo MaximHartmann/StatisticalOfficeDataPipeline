@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "18pt",
-                      "color": "#E6EDF7",
+                      "color": "#ECEEF1",
                       "fontFamily": "Segoe UI Semibold"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Lebenserwartung, Arbeitsmarkt und Altersaufbau nach Geschlecht",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#8FA3BF"
+                      "color": "#9BA3AE"
                     }
                   }
                 ]
@@ -61,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F1830'"
+                      "Value": "'#16181C'"
                     }
                   }
                 }

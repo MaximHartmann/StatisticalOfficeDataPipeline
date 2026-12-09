@@ -1,9 +1,9 @@
 table dim_state
-	lineageTag: 66f6b28f-66a4-4013-a643-38eb76d47a05
+	lineageTag: cd2ae54b-6453-4b14-9ef6-6238a8c1e249
 
 	column state_code
 		dataType: string
-		lineageTag: b1efac3c-84e4-453d-99eb-d05fc7ef6f1d
+		lineageTag: 11c367a3-26bf-4ff5-94b1-8b97856e7781
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -11,7 +11,7 @@ table dim_state
 
 	column state_name
 		dataType: string
-		lineageTag: 190d1339-92e8-4961-9b0b-5dd511a061d4
+		lineageTag: 41b0e501-6ff7-411a-bd81-6630cca11752
 		summarizeBy: none
 		sourceColumn: state_name
 		sortByColumn: sort_order
@@ -20,7 +20,7 @@ table dim_state
 
 	column state_abbr
 		dataType: string
-		lineageTag: a7b89c8d-7b82-40d4-8371-228e1973fbfb
+		lineageTag: 2da5a44a-54dd-4a62-ac51-d0fed42b9b9d
 		summarizeBy: none
 		sourceColumn: state_abbr
 		sortByColumn: sort_order
@@ -29,7 +29,7 @@ table dim_state
 
 	column iso_code
 		dataType: string
-		lineageTag: fdfc2133-5ab9-4741-935a-18ca106ac3bc
+		lineageTag: fdbe5b08-d0fc-43ef-89f3-a3f285cb8c02
 		summarizeBy: none
 		sourceColumn: iso_code
 
@@ -37,7 +37,7 @@ table dim_state
 
 	column region_type
 		dataType: string
-		lineageTag: 93c9c4f2-2e08-4ae8-b180-8ce533464085
+		lineageTag: b84ec156-36ed-486d-8994-d0b7de004b39
 		summarizeBy: none
 		sourceColumn: region_type
 
@@ -45,7 +45,7 @@ table dim_state
 
 	column capital
 		dataType: string
-		lineageTag: 46def082-ea37-4993-a4e7-3b0d4a8420ec
+		lineageTag: e9c0a96b-028c-40c7-a01c-f1c2a1644341
 		summarizeBy: none
 		sourceColumn: capital
 
@@ -54,7 +54,7 @@ table dim_state
 	column latitude
 		dataType: double
 		formatString: #,0.00
-		lineageTag: a2cb2fe1-e555-4724-8765-bd4acfedabf7
+		lineageTag: 81a72fd7-f767-4d65-b0be-cb6a8c71cba4
 		summarizeBy: none
 		sourceColumn: latitude
 		isHidden
@@ -64,7 +64,7 @@ table dim_state
 	column longitude
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 9c5d6bef-3fcd-4347-ac1c-d6d8702f64e0
+		lineageTag: 743c4c8a-7b40-4b1f-909c-d0eeffee8062
 		summarizeBy: none
 		sourceColumn: longitude
 		isHidden
@@ -73,7 +73,7 @@ table dim_state
 
 	column is_state
 		dataType: boolean
-		lineageTag: 75566d1b-1ee8-4097-bc7a-4554fbf6df1a
+		lineageTag: 1006b627-804e-42b0-baba-162197d315d4
 		summarizeBy: none
 		sourceColumn: is_state
 
@@ -81,7 +81,7 @@ table dim_state
 
 	column is_bw
 		dataType: boolean
-		lineageTag: a1301303-1e0d-4665-bccf-d34ae4659571
+		lineageTag: 17f29d96-f5a2-4222-bd08-5613ee07e412
 		summarizeBy: none
 		sourceColumn: is_bw
 
@@ -89,7 +89,7 @@ table dim_state
 
 	column map_location
 		dataType: string
-		lineageTag: 14963f51-d2c2-40e8-b1ba-f2d5656fc8e4
+		lineageTag: 3e9749eb-19a4-4e8a-b24c-7375f7fd8bbd
 		summarizeBy: none
 		sourceColumn: map_location
 
@@ -98,7 +98,7 @@ table dim_state
 	column sort_order
 		dataType: int64
 		formatString: 0
-		lineageTag: ffbd0d70-341f-4a07-ad9a-6a1b6fae4ee8
+		lineageTag: 335b789e-111c-49f2-9f38-9254b0ed8e88
 		summarizeBy: none
 		sourceColumn: sort_order
 		isHidden

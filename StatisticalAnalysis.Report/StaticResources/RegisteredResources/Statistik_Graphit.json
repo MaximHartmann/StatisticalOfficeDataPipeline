@@ -1,55 +1,55 @@
 {
-  "name": "BW Statistik Dark",
+  "name": "Statistik Graphit",
   "dataColors": [
-    "#3B9BFF",
-    "#FF9F43",
-    "#2EC4A6",
-    "#B48CFF",
-    "#FFD166",
-    "#5BC0EB",
-    "#FF6B6B",
-    "#8FA3BF"
+    "#14B8A6",
+    "#F5A524",
+    "#60A5FA",
+    "#C084FC",
+    "#FACC15",
+    "#4ADE80",
+    "#F87171",
+    "#9BA3AE"
   ],
-  "foreground": "#E6EDF7",
-  "foregroundNeutralSecondary": "#8FA3BF",
-  "foregroundNeutralTertiary": "#5B6E8C",
-  "background": "#141D2E",
-  "backgroundLight": "#18233A",
-  "backgroundNeutral": "#1E2B44",
-  "tableAccent": "#3B9BFF",
-  "good": "#2EC4A6",
-  "neutral": "#FFD166",
-  "bad": "#FF6B6B",
-  "maximum": "#3B9BFF",
-  "center": "#1E2B44",
-  "minimum": "#FF6B6B",
-  "hyperlink": "#3B9BFF",
-  "visitedHyperlink": "#B48CFF",
+  "foreground": "#ECEEF1",
+  "foregroundNeutralSecondary": "#9BA3AE",
+  "foregroundNeutralTertiary": "#646C77",
+  "background": "#1C1F24",
+  "backgroundLight": "#212429",
+  "backgroundNeutral": "#2A2E35",
+  "tableAccent": "#14B8A6",
+  "good": "#4ADE80",
+  "neutral": "#FACC15",
+  "bad": "#F87171",
+  "maximum": "#14B8A6",
+  "center": "#2A2E35",
+  "minimum": "#F87171",
+  "hyperlink": "#14B8A6",
+  "visitedHyperlink": "#C084FC",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 11,
-      "color": "#E6EDF7"
+      "color": "#ECEEF1"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 22,
-      "color": "#E6EDF7"
+      "color": "#ECEEF1"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 10,
-      "color": "#8FA3BF"
+      "color": "#9BA3AE"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 12,
-      "color": "#E6EDF7"
+      "color": "#ECEEF1"
     },
     "largeTitle": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 14,
-      "color": "#E6EDF7"
+      "color": "#ECEEF1"
     }
   },
   "visualStyles": {
@@ -60,7 +60,7 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#141D2E"
+                "color": "#1C1F24"
               }
             },
             "transparency": 0
@@ -68,18 +68,30 @@
         ],
         "border": [
           {
-            "show": true,
+            "show": false,
             "color": {
               "solid": {
-                "color": "#24324D"
+                "color": "#2E333A"
               }
             },
-            "radius": 10
+            "radius": 3
           }
         ],
         "dropShadow": [
           {
-            "show": false
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#000000"
+              }
+            },
+            "position": "Outer",
+            "preset": "Custom",
+            "shadowSpread": 0,
+            "shadowBlur": 10,
+            "angle": 90,
+            "shadowDistance": 2,
+            "transparency": 55
           }
         ],
         "title": [
@@ -87,7 +99,7 @@
             "show": true,
             "fontColor": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             },
             "fontSize": 11,
@@ -98,7 +110,7 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             },
             "fontSize": 9
@@ -116,17 +128,17 @@
           {
             "background": {
               "solid": {
-                "color": "#141D2E"
+                "color": "#1C1F24"
               }
             },
             "foreground": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             },
             "border": {
               "solid": {
-                "color": "#24324D"
+                "color": "#2E333A"
               }
             }
           }
@@ -135,17 +147,17 @@
           {
             "background": {
               "solid": {
-                "color": "#1E2B44"
+                "color": "#2A2E35"
               }
             },
             "titleFontColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             },
             "valueFontColor": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             }
           }
@@ -154,12 +166,12 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             },
             "titleColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             },
             "showAxisTitle": false
@@ -169,17 +181,17 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             },
             "titleColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             },
             "gridlineColor": {
               "solid": {
-                "color": "#22304A"
+                "color": "#2A2E35"
               }
             },
             "showAxisTitle": false
@@ -189,7 +201,7 @@
           {
             "labelColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             }
           }
@@ -198,7 +210,7 @@
           {
             "color": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             }
           }
@@ -211,7 +223,7 @@
           {
             "color": {
               "solid": {
-                "color": "#0B1220"
+                "color": "#121417"
               }
             },
             "transparency": 0
@@ -221,7 +233,7 @@
           {
             "color": {
               "solid": {
-                "color": "#0B1220"
+                "color": "#121417"
               }
             },
             "transparency": 0
@@ -254,12 +266,12 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             },
             "backColor": {
               "solid": {
-                "color": "#1E2B44"
+                "color": "#2A2E35"
               }
             }
           }
@@ -268,22 +280,22 @@
           {
             "fontColorPrimary": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             },
             "backColorPrimary": {
               "solid": {
-                "color": "#141D2E"
+                "color": "#1C1F24"
               }
             },
             "fontColorSecondary": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             },
             "backColorSecondary": {
               "solid": {
-                "color": "#18233A"
+                "color": "#212429"
               }
             }
           }
@@ -292,12 +304,12 @@
           {
             "gridHorizontalColor": {
               "solid": {
-                "color": "#22304A"
+                "color": "#2A2E35"
               }
             },
             "outlineColor": {
               "solid": {
-                "color": "#22304A"
+                "color": "#2A2E35"
               }
             }
           }
@@ -310,12 +322,12 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             },
             "background": {
               "solid": {
-                "color": "#141D2E"
+                "color": "#1C1F24"
               }
             }
           }
@@ -324,7 +336,7 @@
           {
             "fontColor": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             }
           }
@@ -337,7 +349,7 @@
           {
             "color": {
               "solid": {
-                "color": "#E6EDF7"
+                "color": "#ECEEF1"
               }
             }
           }
@@ -346,7 +358,7 @@
           {
             "color": {
               "solid": {
-                "color": "#8FA3BF"
+                "color": "#9BA3AE"
               }
             }
           }

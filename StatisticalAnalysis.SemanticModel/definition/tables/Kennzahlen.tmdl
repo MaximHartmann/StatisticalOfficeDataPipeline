@@ -1,21 +1,21 @@
 table Kennzahlen
-	lineageTag: fa1d29e1-83cf-4d8c-9680-0f7dd268e90c
+	lineageTag: 950d0f1f-9753-4138-b1d2-d9e51605ffd7
 
 	measure 'Land Code' = SELECTEDVALUE ( auswahl_land[Code], "08" )
 		displayFolder: Auswahl
-		lineageTag: 7aee5a53-7314-4562-b4ca-047a09538f62
+		lineageTag: c1edffa2-bcd3-4b1f-be60-25609219b212
 
 	measure 'Land Name' = SELECTEDVALUE ( auswahl_land[Bundesland], "Baden-Württemberg" )
 		displayFolder: Auswahl
-		lineageTag: dd5a3570-b147-4d3e-bf90-30c52262f308
+		lineageTag: 58f3e42f-c913-437b-a587-91b2519a5b56
 
 	measure 'Land Kurz' = IF ( [Land Code] = "13", "Meckl.-Vorpommern", [Land Name] )
 		displayFolder: Auswahl
-		lineageTag: 16c829dc-63f6-434f-b536-add72aa4911c
+		lineageTag: ebdd8172-5b61-4ef9-99d5-4c068f84e5de
 
 	measure 'Bundesland Name' = SELECTEDVALUE ( dim_state[state_name] )
 		displayFolder: Auswahl
-		lineageTag: efdd867e-3f72-41aa-8304-509eea53f114
+		lineageTag: 18c53fc5-0ab4-4639-a92e-9f6c74bec9da
 
 	measure 'Arbeitslosenquote Land' = ```
 			VAR _c = [Land Code]
@@ -23,12 +23,12 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: fa32ac68-629b-4c43-9c91-e553073b91a6
+		lineageTag: 6529eceb-1e6c-40a3-a7c7-ee3550380ff6
 
 	measure 'Arbeitslosenquote DE' = CALCULATE ( AVERAGE ( kpi_state_year[unemployment_rate_pct] ), dim_state[state_code] = "DG" )
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 2f69e797-2be0-46ab-8a6d-39f28dcf0c20
+		lineageTag: 9d395a9f-f597-4de5-b2d4-1f97ff08bcf0
 
 	measure 'BIP je Einwohner Land' = ```
 			VAR _c = [Land Code]
@@ -36,12 +36,12 @@ table Kennzahlen
 			```
 		formatString: #,0 €
 		displayFolder: Zeitreihen
-		lineageTag: 1a86e587-a77d-47d8-8354-c37d2732f633
+		lineageTag: 67fa8be7-6e7b-4077-ba5e-635c4310f275
 
 	measure 'BIP je Einwohner DE' = CALCULATE ( AVERAGE ( kpi_state_year[gdp_per_capita_eur] ), dim_state[state_code] = "DG" )
 		formatString: #,0 €
 		displayFolder: Zeitreihen
-		lineageTag: df26c2ef-7049-4b6a-8a5d-a4bc76351d89
+		lineageTag: 87a52ceb-677d-4a61-a1c9-7ce668694c34
 
 	measure 'Inflationsrate Land' = ```
 			VAR _c = [Land Code]
@@ -49,12 +49,12 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 385f8622-969a-459f-adc0-a4b0a71092ed
+		lineageTag: 6625f3f2-1dc5-41d6-a4e6-c25f127de323
 
 	measure 'Inflationsrate DE' = CALCULATE ( AVERAGE ( kpi_state_year[inflation_pct] ), dim_state[state_code] = "DG" )
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 69c53908-7049-44e9-aa62-64bb1d2a5636
+		lineageTag: be9a786f-f5a7-4c3e-9b78-5b2712f04b54
 
 	measure 'Durchschnittsalter Land' = ```
 			VAR _c = [Land Code]
@@ -62,12 +62,12 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 257e88b9-4416-4e00-a531-7245b9555243
+		lineageTag: 6eecc460-93cd-4f1c-a17a-5f00948c6fd2
 
 	measure 'Durchschnittsalter DE' = CALCULATE ( AVERAGE ( kpi_state_year[average_age] ), dim_state[state_code] = "DG" )
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 8a86beb0-5225-41d6-93b1-fe0d4eda156f
+		lineageTag: 63782c12-30de-44b7-887e-1676a902e289
 
 	measure 'Wanderungssaldo je 1.000 EW Land' = ```
 			VAR _c = [Land Code]
@@ -75,12 +75,12 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 4481f48b-6d19-4c31-b945-06fc5805dfd6
+		lineageTag: c393835d-2829-474c-bd8a-3decac0eff93
 
 	measure 'Wanderungssaldo je 1.000 EW DE' = CALCULATE ( AVERAGE ( kpi_state_year[net_migration_per_1000] ), dim_state[state_code] = "DG" )
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: ea95dc40-30e7-49a7-a050-e214b46f08fc
+		lineageTag: e4caf9bf-a038-4bd6-b42c-158121ec7698
 
 	measure 'Geburten je 1.000 EW Land' = ```
 			VAR _c = [Land Code]
@@ -88,12 +88,12 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: d182b4c7-a4ee-42ef-8480-4cb3c4fcf72c
+		lineageTag: 919b1e9c-c29c-4411-984f-31bca67e5086
 
 	measure 'Geburten je 1.000 EW DE' = CALCULATE ( AVERAGE ( kpi_state_year[births_per_1000] ), dim_state[state_code] = "DG" )
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 57fa3da6-d30a-4d39-b93e-b63e8fc19927
+		lineageTag: 8b0f138d-6cb8-4b03-bd0b-8a05c6cc0a14
 
 	measure 'Sterbefälle je 1.000 EW Land' = ```
 			VAR _c = [Land Code]
@@ -101,12 +101,12 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 7e633f2a-da16-4647-9a9e-50963428cd1b
+		lineageTag: bf8a8a77-3848-45c5-ba42-e96b9adf2cf9
 
 	measure 'Sterbefälle je 1.000 EW DE' = CALCULATE ( AVERAGE ( kpi_state_year[deaths_per_1000] ), dim_state[state_code] = "DG" )
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 579836c7-b18e-4c10-b11f-c94e278cea61
+		lineageTag: 2f594e6d-d55b-4f9e-b20e-c4efada2ab15
 
 	measure 'Einwohner Land' = ```
 			VAR _c = [Land Code]
@@ -114,12 +114,12 @@ table Kennzahlen
 			```
 		formatString: #,0
 		displayFolder: Zeitreihen
-		lineageTag: 2b03c7ea-c994-4248-9683-2677a17cebd5
+		lineageTag: 0dada8bc-3ab8-4bf2-960d-7056aa2a7df9
 
 	measure 'Einwohner DE' = CALCULATE ( AVERAGE ( kpi_state_year[population] ), dim_state[state_code] = "DG" )
 		formatString: #,0
 		displayFolder: Zeitreihen
-		lineageTag: cb75e63b-b550-4efe-b748-ef2fc1891117
+		lineageTag: 57d1470c-bdae-43d4-89f5-8be9726021ea
 
 	measure 'Lebenserwartung Land' = ```
 			VAR _c = [Land Code]
@@ -127,12 +127,12 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: b4c1024e-fb48-43d5-8af4-6086a0504e4d
+		lineageTag: 3871d494-aca6-4e14-9e48-aefe6ae5ad9a
 
 	measure 'Lebenserwartung DE' = CALCULATE ( AVERAGE ( kpi_state_year[life_expectancy_avg] ), dim_state[state_code] = "DG" )
 		formatString: 0.0
 		displayFolder: Zeitreihen
-		lineageTag: 9e7005f1-87e7-471f-be36-3ed5042084fe
+		lineageTag: 62a489a9-4b6b-4f44-be6e-8c3d73372e13
 
 	measure 'BIP je EW aktuell (Länder)' = ```
 			VAR _jahr = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS ( kpi_state_year ), NOT ISBLANK ( kpi_state_year[gdp_per_capita_eur] ) )
@@ -145,7 +145,7 @@ table Kennzahlen
 			```
 		formatString: #,0 €
 		displayFolder: Aktuelles Jahr
-		lineageTag: f8037c28-b516-492a-8272-e01ed868d5bb
+		lineageTag: 40a4b7f7-8a99-45f5-8895-87a654e204a5
 
 	measure 'Arbeitslosenquote aktuell (Länder)' = ```
 			VAR _jahr = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS ( kpi_state_year ), NOT ISBLANK ( kpi_state_year[unemployment_rate_pct] ) )
@@ -158,7 +158,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Aktuelles Jahr
-		lineageTag: 157c9bd4-8c72-4b5a-8cd2-c6d7547b36d3
+		lineageTag: cebd068a-372b-4a58-8380-38f36cf42471
 
 	measure 'Einwohner aktuell (Länder)' = ```
 			VAR _jahr = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS ( kpi_state_year ), NOT ISBLANK ( kpi_state_year[population] ) )
@@ -171,19 +171,19 @@ table Kennzahlen
 			```
 		formatString: #,0
 		displayFolder: Aktuelles Jahr
-		lineageTag: 8d555cd1-51d0-43d7-9eee-4d120e2feac4
+		lineageTag: afd7093e-7899-4468-a1ab-0104390bca67
 
 	measure 'Achse ALQ Max' = MAXX ( FILTER ( ALL ( dim_state ), dim_state[is_state] ), [Arbeitslosenquote aktuell (Länder)] ) * 1.2
 		formatString: 0.0
 		displayFolder: Formatierung
-		lineageTag: b064d20d-2e38-4acc-9180-5f3b1f77b852
+		lineageTag: ed4e68db-e981-44d4-a4a0-506ad6473e42
 
 	measure 'Balkenfarbe' = ```
 			VAR _c = [Land Code]
-			RETURN SWITCH ( SELECTEDVALUE ( dim_state[state_code] ), _c, "#3B9BFF", "DG", "#FF9F43", "#3A4A63" )
+			RETURN SWITCH ( SELECTEDVALUE ( dim_state[state_code] ), _c, "#14B8A6", "DG", "#F5A524", "#3A4048" )
 			```
 		displayFolder: Formatierung
-		lineageTag: 5b6012c3-e639-4b8f-8e35-52877cb8f8de
+		lineageTag: 3c068951-cdbf-4653-b6d2-f4e4c22257e0
 
 	measure 'Kachel population' = ```
 			VAR _c = [Land Code]
@@ -191,7 +191,7 @@ table Kennzahlen
 			```
 		formatString: #,0.00
 		displayFolder: Kacheln
-		lineageTag: af81111e-6538-4e39-9b58-b6e72ce02140
+		lineageTag: 305b40f6-1a08-4341-b623-381cefdaebfa
 
 	measure 'Kachel population Info' = ```
 			VAR _c = [Land Code]
@@ -201,7 +201,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "#,0.00" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: c7d4fc98-9d12-4f21-9593-9144523c54c5
+		lineageTag: c889d0c3-ede0-46f2-b0ed-2b7745813d0a
 
 	measure 'Kachel gdp_per_capita_eur' = ```
 			VAR _c = [Land Code]
@@ -209,7 +209,7 @@ table Kennzahlen
 			```
 		formatString: #,0
 		displayFolder: Kacheln
-		lineageTag: 95e622b8-f284-4e7e-ac67-b84cf742c324
+		lineageTag: 3997233c-4fcc-49a1-883d-6f1c14f6e017
 
 	measure 'Kachel gdp_per_capita_eur Info' = ```
 			VAR _c = [Land Code]
@@ -219,7 +219,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "#,0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 571c4fa4-879c-47e0-a240-db2905ca0d9a
+		lineageTag: 26482564-706f-4131-b67e-b4720de70cd6
 
 	measure 'Kachel unemployment_rate_pct' = ```
 			VAR _c = [Land Code]
@@ -227,7 +227,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: f40bbfdc-dc99-4aa6-bc49-3399e320173c
+		lineageTag: 1b0fa22b-1812-4a08-bbac-6df712b0e8b6
 
 	measure 'Kachel unemployment_rate_pct Info' = ```
 			VAR _c = [Land Code]
@@ -237,7 +237,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 775571f0-7e21-46f0-8f98-2138266c4790
+		lineageTag: fd13836c-f2f2-403d-974c-5c2dc1b661cc
 
 	measure 'Kachel life_expectancy_avg' = ```
 			VAR _c = [Land Code]
@@ -245,7 +245,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: 82dfbe88-f4dd-4b78-bf57-279015cf0ac3
+		lineageTag: 1f4de1d4-e18e-44b2-b3b7-01efa4a55da6
 
 	measure 'Kachel life_expectancy_avg Info' = ```
 			VAR _c = [Land Code]
@@ -255,7 +255,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 9fe6b382-2005-46ba-ae91-39d5c4721116
+		lineageTag: 14f51e09-121c-4bf0-8975-3f04e962ffa1
 
 	measure 'Kachel average_age' = ```
 			VAR _c = [Land Code]
@@ -263,7 +263,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: 87780db8-8d78-46df-bd85-bec552a1ba9a
+		lineageTag: 2cd2713f-7273-41c5-9c55-e9629e43b303
 
 	measure 'Kachel average_age Info' = ```
 			VAR _c = [Land Code]
@@ -273,7 +273,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 6552b3bd-2d1f-400c-9c91-6ba8f3dfa1ac
+		lineageTag: c914b867-2151-4ad0-80ff-0d69921804a4
 
 	measure 'Kachel inflation_pct' = ```
 			VAR _c = [Land Code]
@@ -281,7 +281,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: 82deb54d-6caa-46fb-97ad-5e5bffcf8216
+		lineageTag: a7a30fd5-5110-4690-aa63-82f31b0ad548
 
 	measure 'Kachel inflation_pct Info' = ```
 			VAR _c = [Land Code]
@@ -291,7 +291,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 4526a8ef-d48d-48d5-abf0-ca3e1f379513
+		lineageTag: fb0bae30-5531-44fa-b39c-992c385f5920
 
 	measure 'Kachel share_65plus_pct' = ```
 			VAR _c = [Land Code]
@@ -299,7 +299,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: 392d33a3-0d98-470d-9eca-58e10dbb2f8b
+		lineageTag: 784dc53a-c9c4-4e09-83cb-2509d4735e3a
 
 	measure 'Kachel share_65plus_pct Info' = ```
 			VAR _c = [Land Code]
@@ -309,7 +309,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 12a3ac5e-fa36-4c85-bc74-11093eed6fe1
+		lineageTag: 834992b4-bf5f-4bf1-9219-a79b01059006
 
 	measure 'Kachel old_age_dependency' = ```
 			VAR _c = [Land Code]
@@ -317,7 +317,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: 6ac97dfe-89be-45c4-85b2-5d43a2522551
+		lineageTag: f86fb292-a765-4950-b8c8-0007f2b3f4b3
 
 	measure 'Kachel old_age_dependency Info' = ```
 			VAR _c = [Land Code]
@@ -327,7 +327,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 27d70f59-ef94-4e5c-a68b-6e45d454d71b
+		lineageTag: 4bbea4b2-fa04-4429-b06d-b1ee50f3d00a
 
 	measure 'Kachel births_per_1000' = ```
 			VAR _c = [Land Code]
@@ -335,7 +335,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: a39f3fa6-6925-4f71-bae7-694ce66af833
+		lineageTag: 5380384f-5b61-45af-830b-10c056da6939
 
 	measure 'Kachel births_per_1000 Info' = ```
 			VAR _c = [Land Code]
@@ -345,7 +345,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 26683f63-0686-4e4f-b10b-ab28881a1bdd
+		lineageTag: e0aa45a4-ea58-4f03-910b-397c3b4ce084
 
 	measure 'Kachel gdp_growth_nominal_pct' = ```
 			VAR _c = [Land Code]
@@ -353,7 +353,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: 271bfcee-b136-4096-9b8d-60b59dc17d18
+		lineageTag: f63738f5-08a5-4e68-9455-1fb2d9a5701a
 
 	measure 'Kachel gdp_growth_nominal_pct Info' = ```
 			VAR _c = [Land Code]
@@ -363,7 +363,7 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: 15e09219-cacb-4d4c-a636-f48e96a86acf
+		lineageTag: ff2f3c85-b033-42fc-b0f3-05f102d8e8f5
 
 	measure 'Kachel vacancies_per_100_unemployed' = ```
 			VAR _c = [Land Code]
@@ -371,7 +371,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Kacheln
-		lineageTag: 525251e2-a182-4e6f-b222-6ea106871151
+		lineageTag: a76007d9-9534-42ff-9fd5-20812df4d046
 
 	measure 'Kachel vacancies_per_100_unemployed Info' = ```
 			VAR _c = [Land Code]
@@ -381,14 +381,14 @@ table Kennzahlen
 			RETURN _j & "  ·  DE " & FORMAT ( _de, "0.0" ) & "  ·  Rang " & _rk & "/16"
 			```
 		displayFolder: Kacheln
-		lineageTag: db5ef476-9c63-4ec4-9e37-13e88a339f2d
+		lineageTag: 7c0b0a59-558f-4ed1-bff1-b22d4e7b1cfe
 
 	measure 'SC Land' = ```
 			VAR _c = [Land Code]
 			RETURN CALCULATE ( SUM ( state_scorecard[state_value] ), state_scorecard[state_code] = _c )
 			```
 		displayFolder: Scorecard
-		lineageTag: ded8641e-05b3-4c08-8c17-504d473c9b1c
+		lineageTag: 5196ba5e-f54e-4679-9a09-08bac947343a
 
 		formatStringDefinition = SELECTEDVALUE ( dim_kpi[format_string], "#,0.0" )
 
@@ -397,7 +397,7 @@ table Kennzahlen
 			RETURN CALCULATE ( SUM ( state_scorecard[germany_value] ), state_scorecard[state_code] = _c )
 			```
 		displayFolder: Scorecard
-		lineageTag: ccdf77a8-6fdf-417a-8cd0-148c3b147b07
+		lineageTag: a1201688-4b54-4f5a-90aa-0871d400a52f
 
 		formatStringDefinition = SELECTEDVALUE ( dim_kpi[format_string], "#,0.0" )
 
@@ -406,7 +406,7 @@ table Kennzahlen
 			RETURN CALCULATE ( SUM ( state_scorecard[change_10y] ), state_scorecard[state_code] = _c )
 			```
 		displayFolder: Scorecard
-		lineageTag: c828201a-3119-4638-a18a-5c6b21b5c184
+		lineageTag: 2189f139-82c9-4e72-99ee-458296ce2501
 
 		formatStringDefinition = SELECTEDVALUE ( dim_kpi[format_string], "#,0.0" )
 
@@ -416,7 +416,7 @@ table Kennzahlen
 			```
 		formatString: 0
 		displayFolder: Scorecard
-		lineageTag: 3d40232a-7a8a-4455-ad2c-d113b68d0f8e
+		lineageTag: 02a48c43-f883-42d2-8ca1-709f22688613
 
 	measure 'SC Rang' = ```
 			VAR _c = [Land Code]
@@ -424,12 +424,12 @@ table Kennzahlen
 			```
 		formatString: 0
 		displayFolder: Scorecard
-		lineageTag: 4c8dd39b-22b4-4cea-bdcd-d7a0b863c070
+		lineageTag: 522d9d70-2174-4216-938a-3727db013766
 
 	measure 'SC Rang bewertet' = IF ( ISBLANK ( SELECTEDVALUE ( dim_kpi[higher_is_better] ) ), BLANK (), [SC Rang] )
 		formatString: 0
 		displayFolder: Scorecard
-		lineageTag: f00b9151-0d9c-45c9-ace1-4f00576b35a3
+		lineageTag: 755b0bcc-6eb0-488d-b1fe-16fd05678ca7
 
 	measure 'SC Rangfarbe' = ```
 			VAR _r = [SC Rang]
@@ -437,22 +437,22 @@ table Kennzahlen
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( _r ) || ISBLANK ( _h ), "#5B6E8C",
-			        _r <= 4, "#2EC4A6",
-			        _r >= 13, "#FF6B6B",
-			        "#5B6E8C"
+			        ISBLANK ( _r ) || ISBLANK ( _h ), "#646C77",
+			        _r <= 4, "#4ADE80",
+			        _r >= 13, "#F87171",
+			        "#646C77"
 			    )
 			```
 		displayFolder: Scorecard
-		lineageTag: cf35898d-ceb2-4a45-b877-1166dc60a56b
+		lineageTag: 70aa000b-f644-4eeb-98c8-47657c99e272
 
 	measure 'Titel Wo steht' = "Wo steht " & [Land Kurz] & "?"
 		displayFolder: Titel
-		lineageTag: 971b1574-6fb3-4165-8bb9-4f87c6177b11
+		lineageTag: 9f190fe7-c135-4745-b172-34dfdb768648
 
 	measure 'Titel Scorecard' = "Scorecard " & [Land Kurz]
 		displayFolder: Titel
-		lineageTag: c96ec6db-06c0-49b2-8b4c-5b305e0813d5
+		lineageTag: 5442d337-b8bc-4a92-b7ae-1804cd8bd1b3
 
 	measure 'KPI gewählt' = ```
 			VAR _one = SELECTEDVALUE ( dim_kpi[kpi_key] )
@@ -460,7 +460,7 @@ table Kennzahlen
 			RETURN COALESCE ( _one, _first, "gdp_per_capita_eur" )
 			```
 		displayFolder: Vergleich
-		lineageTag: caad972d-758e-451c-b6a6-03c5792bf45a
+		lineageTag: e26379e7-29d0-4186-a5a7-7f122fcbe560
 
 	measure 'Jahr gewählt' = ```
 			VAR _k = [KPI gewählt]
@@ -473,7 +473,7 @@ table Kennzahlen
 			```
 		formatString: 0
 		displayFolder: Vergleich
-		lineageTag: 5bec6371-c9f4-43a6-a453-e67b0d358656
+		lineageTag: 004e6d7d-f7f9-48d4-a712-5d0d21d13a4c
 
 	measure 'Wert' = ```
 			VAR _c = [Land Code]
@@ -482,13 +482,13 @@ table Kennzahlen
 			RETURN CALCULATE ( SUM ( kpi_long[value] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, dim_year[year] = _j )
 			```
 		displayFolder: Vergleich
-		lineageTag: 4f5cc0ba-1500-4a89-8f46-58695fae5941
+		lineageTag: 69f5a6e5-7d7e-4086-92f2-68842dba0cc0
 
 		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
 
 	measure 'Wert (Länder)' = IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), [Wert] )
 		displayFolder: Vergleich
-		lineageTag: cfbd177f-b6fe-4083-ae8d-db369aff02b1
+		lineageTag: a2ad3d25-cbd3-4014-b851-5774d51ead24
 
 		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
 
@@ -499,7 +499,7 @@ table Kennzahlen
 			RETURN CALCULATE ( SUM ( kpi_long[value] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, dim_year[year] = _j, dim_state[state_code] = _c )
 			```
 		displayFolder: Vergleich
-		lineageTag: 4093f611-b828-4cc3-91a7-ad614824dba2
+		lineageTag: 5c112e9f-3fdd-41d2-bbd6-800066cc8a3e
 
 		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
 
@@ -510,13 +510,13 @@ table Kennzahlen
 			RETURN CALCULATE ( SUM ( kpi_long[value] ), REMOVEFILTERS ( dim_kpi ), dim_kpi[kpi_key] = _k, dim_year[year] = _j, dim_state[state_code] = "DG" )
 			```
 		displayFolder: Vergleich
-		lineageTag: a2a6b9d8-1d3a-4282-8f0b-fc7ec19fd9e3
+		lineageTag: e1e88e4d-3686-4e88-8879-cfd6c36fdbc8
 
 		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
 
 	measure 'Abweichung Land zu DE' = [Wert Land] - [Wert Deutschland]
 		displayFolder: Vergleich
-		lineageTag: 651af134-3759-4f1e-bf30-260e6c005770
+		lineageTag: 6b549b84-6dad-4917-84fa-2754bff5491b
 
 		formatStringDefinition = LOOKUPVALUE ( dim_kpi[format_string], dim_kpi[kpi_key], [KPI gewählt] )
 
@@ -528,7 +528,7 @@ table Kennzahlen
 			```
 		formatString: 0
 		displayFolder: Vergleich
-		lineageTag: 4f3a5b38-ad34-4f6f-abab-03e15680371a
+		lineageTag: 0a34c23b-8e49-43a4-a475-25dd75fbeb6c
 
 	measure 'Achse Jahr Start KPI' = ```
 			VAR _k = [KPI gewählt]
@@ -536,15 +536,15 @@ table Kennzahlen
 			```
 		formatString: 0
 		displayFolder: Formatierung
-		lineageTag: 858707db-896b-4b16-8dac-63eed764e129
+		lineageTag: 6e8b55c1-ad39-4ab8-b31b-6088c74e6639
 
 	measure 'Titel Thema' = "Kennzahlen zum Thema " & SELECTEDVALUE ( dim_kpi[category] ) & " · " & [Land Kurz]
 		displayFolder: Titel
-		lineageTag: b42e4405-758f-4cb9-999d-ad58a1662399
+		lineageTag: f38b94cf-6ca3-4a39-8f26-1a8e004e6d51
 
 	measure 'Rang Land Text' = "Platz " & [Rang Land] & " von 16"
 		displayFolder: Vergleich
-		lineageTag: b9a915da-2bbb-4261-b350-b198d004f5b2
+		lineageTag: 185070cf-b226-4126-84ae-80a9d5cffdc2
 
 	measure 'KPI Titel' = ```
 			VAR _l = LOOKUPVALUE ( dim_kpi[kpi_label], dim_kpi[kpi_key], [KPI gewählt] )
@@ -552,23 +552,23 @@ table Kennzahlen
 			RETURN _l & IF ( _u <> "", " (" & _u & ")" )
 			```
 		displayFolder: Vergleich
-		lineageTag: 99f8daca-05f2-4551-91d1-d7d7c370db70
+		lineageTag: aec81190-c159-4218-b2b8-4fa650c3c527
 
 	measure 'Titel Ranking' = [KPI Titel] & " · alle Länder · " & [Jahr gewählt]
 		displayFolder: Titel
-		lineageTag: 630691c2-c845-44f1-bfb2-861be241d7d1
+		lineageTag: 2c6ca145-152f-4ed5-a90e-27f366a105f9
 
 	measure 'Titel Zeitreihe' = [KPI Titel] & " · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: d24509bc-6fe4-4b50-a43c-f21f645ffc61
+		lineageTag: 28664f32-5d50-4190-8027-26ca791d649e
 
 	measure 'Titel Abweichung' = "Abweichung " & [Land Kurz] & " zu Deutschland · " & [KPI Titel]
 		displayFolder: Titel
-		lineageTag: fcf79392-1bb2-4017-b61c-a67358eb9ba7
+		lineageTag: de700cff-4816-4a2f-9f7f-be55e25ce53b
 
 	measure 'Titel Wert Land' = [Land Kurz] & " · " & [Jahr gewählt]
 		displayFolder: Titel
-		lineageTag: 382fe723-70f8-44fc-b14f-49e665708925
+		lineageTag: fc1bd86d-1ed1-4857-847c-3de1bcde7d08
 
 	measure 'KPI Bedeutung' = ```
 			VAR _k = [KPI gewählt]
@@ -577,22 +577,22 @@ table Kennzahlen
 			RETURN _l & IF ( _u <> "", "  ·  Einheit: " & _u )
 			```
 		displayFolder: Titel
-		lineageTag: 30ef76c3-8235-44c2-9599-1cb2efb42711
+		lineageTag: d6ff8d2d-ff7b-457c-8f74-372214f54d06
 
 	measure 'Rang Bedeutung' = ```
 			VAR _h = LOOKUPVALUE ( dim_kpi[higher_is_better], dim_kpi[kpi_key], [KPI gewählt] )
 			RETURN "unter 16 Ländern  ·  Platz 1 = " & IF ( _h == FALSE (), "niedrigster", "höchster" ) & " Wert"
 			```
 		displayFolder: Titel
-		lineageTag: f4783027-6cbd-4f4a-8ddc-a72197b9910c
+		lineageTag: 14267fda-47ed-45b8-b995-91060af64ed4
 
 	measure 'Titel Wert DE' = "Deutschland · " & [Jahr gewählt]
 		displayFolder: Titel
-		lineageTag: 2f4b2679-20f8-47da-a22a-bafb1e3187a2
+		lineageTag: 66ccf0c0-35d4-4d71-a8dc-7570e69e75b2
 
 	measure 'Titel Rang Land' = "Rang " & [Land Kurz]
 		displayFolder: Titel
-		lineageTag: 6842d1f2-aa02-4a7e-8e4c-c0c30199a08c
+		lineageTag: e2ed2518-c8cb-43b4-91d9-b75b42d27b5d
 
 	measure 'Altersanteil Land' = ```
 			VAR _c = [Land Code]
@@ -606,7 +606,7 @@ table Kennzahlen
 			```
 		formatString: 0.00
 		displayFolder: Demografie
-		lineageTag: ef0d8a41-978c-49e3-91f6-e1499d364175
+		lineageTag: 741c76dd-2059-49ec-8386-93d6cf51311a
 
 	measure 'Altersanteil DE' = ```
 			VAR _c = [Land Code]
@@ -620,18 +620,18 @@ table Kennzahlen
 			```
 		formatString: 0.00
 		displayFolder: Demografie
-		lineageTag: c81fa9f3-c953-4b2b-b1a6-847af87ddae7
+		lineageTag: 2898495f-dd39-429b-9950-6844f3d9f1c0
 
 	measure 'Titel Altersstruktur' = ```
 			VAR _j = CALCULATE ( MAX ( age_distribution[year] ), REMOVEFILTERS ( age_distribution ) )
 			RETURN "Altersstruktur " & _j & " · " & [Land Kurz] & " vs. Deutschland (% je Altersjahr)"
 			```
 		displayFolder: Titel
-		lineageTag: 2d1e4fce-cabf-4957-b561-9bd9dea59a99
+		lineageTag: 3d2fbcaf-3361-44c5-98e3-e39d98b90a54
 
 	measure 'Titel Geburten Sterbefälle' = "Geburten und Sterbefälle je 1.000 Einwohner · " & [Land Kurz]
 		displayFolder: Titel
-		lineageTag: d5a2143f-c83f-4d9a-87cf-2fda564647e8
+		lineageTag: d8dc7c66-c04a-43b9-8a4e-a4a4a25f1447
 
 	measure 'Lebenserwartung Frauen Land' = ```
 			VAR _c = [Land Code]
@@ -639,7 +639,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 564ac9d2-4185-4316-a5c6-ab2e3b12a79a
+		lineageTag: 6de691f7-0833-448f-aa6c-ec6d51deb91b
 
 	measure 'Lebenserwartung Frauen DE' = ```
 			VAR _c = [Land Code]
@@ -647,7 +647,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 470aaf6e-f7b3-4e90-b3b3-19ff49341dda
+		lineageTag: 72176d16-608f-4e29-8f19-f4cd2c55a073
 
 	measure 'Lebenserwartung Frauen aktuell' = ```
 			VAR _c = [Land Code]
@@ -656,7 +656,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 25a643d1-3c64-47e3-afd9-8d51256aa3a8
+		lineageTag: 452877ff-6fa3-4687-ba22-ac291c54130b
 
 	measure 'Lebenserwartung Frauen aktuell DE' = ```
 			VAR _c = [Land Code]
@@ -665,11 +665,11 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 1e7fddec-2cf4-4b25-bd8a-2328757ecf2f
+		lineageTag: 5cacc7e0-8e88-44fb-afef-ab9101ea3fd7
 
 	measure 'Lebenserwartung Frauen Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Lebenserwartung Frauen aktuell DE], "0.0" )
 		displayFolder: Frauen & Männer
-		lineageTag: c4cf956e-803b-477d-9e41-f3d2144a5a42
+		lineageTag: f47f0909-1285-4b80-bd75-a0b6766aa2e0
 
 	measure 'Lebenserwartung Männer Land' = ```
 			VAR _c = [Land Code]
@@ -677,7 +677,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 4f2e2993-d9da-4c2a-a3f5-ed3eb0713b21
+		lineageTag: c41eaac5-3e1b-47e1-b6ed-a5340dc13b5f
 
 	measure 'Lebenserwartung Männer DE' = ```
 			VAR _c = [Land Code]
@@ -685,7 +685,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 6b9aa5c1-9fe6-4555-a210-aff4b35aaaf3
+		lineageTag: 810069ad-cb45-4d44-981b-69baa753a36f
 
 	measure 'Lebenserwartung Männer aktuell' = ```
 			VAR _c = [Land Code]
@@ -694,7 +694,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 7e39a02a-35a2-461e-8dff-afb7d017b7c0
+		lineageTag: c90cad94-1883-47da-8a5a-5fc2dd86ca00
 
 	measure 'Lebenserwartung Männer aktuell DE' = ```
 			VAR _c = [Land Code]
@@ -703,11 +703,11 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 2cacbb4d-b264-4985-bc3a-1bf6ca827a00
+		lineageTag: 731b3349-ccbb-47bf-83a9-f3de703f740a
 
 	measure 'Lebenserwartung Männer Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Lebenserwartung Männer aktuell DE], "0.0" )
 		displayFolder: Frauen & Männer
-		lineageTag: 35b98c91-c44a-464a-93db-487e278c45a8
+		lineageTag: 6cbb0371-2d88-4fbd-81f3-250597c85749
 
 	measure 'Arbeitslosenquote Frauen Land' = ```
 			VAR _c = [Land Code]
@@ -715,7 +715,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 3aa330da-0cd6-40ce-bc1b-ea4acb3c1a2b
+		lineageTag: 48db248a-e7a8-4ebc-9116-1073bc11b69a
 
 	measure 'Arbeitslosenquote Frauen DE' = ```
 			VAR _c = [Land Code]
@@ -723,7 +723,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 51a7db7f-d0fe-4156-b293-97a9f0381385
+		lineageTag: 6455e84d-72ee-4beb-ad0d-878178f34166
 
 	measure 'Arbeitslosenquote Frauen aktuell' = ```
 			VAR _c = [Land Code]
@@ -732,7 +732,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: ae7ed7d2-c3e1-46fe-99bf-5cbbd20dbf71
+		lineageTag: 5029083e-f676-4a1d-8291-f40d8ae5359a
 
 	measure 'Arbeitslosenquote Frauen aktuell DE' = ```
 			VAR _c = [Land Code]
@@ -741,11 +741,11 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: ddb3245d-b2ab-4d27-8658-ca07c82e4645
+		lineageTag: a31b1f77-5274-4343-b37d-c271535d7c1a
 
 	measure 'Arbeitslosenquote Frauen Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Arbeitslosenquote Frauen aktuell DE], "0.0" )
 		displayFolder: Frauen & Männer
-		lineageTag: a09cfa6c-73fa-464e-8715-270a3f784cff
+		lineageTag: bce846ef-d020-469f-a971-50df5b68d470
 
 	measure 'Arbeitslosenquote Männer Land' = ```
 			VAR _c = [Land Code]
@@ -753,7 +753,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: ee92c50e-a328-46ec-b776-19ee68c89263
+		lineageTag: 62a245d3-836c-450d-94ac-0d5e3bd8132f
 
 	measure 'Arbeitslosenquote Männer DE' = ```
 			VAR _c = [Land Code]
@@ -761,7 +761,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 3341453a-8fb7-4652-ba10-3706ea39acd2
+		lineageTag: 91191a69-3b5a-4baf-8974-ab5bc98d2cb6
 
 	measure 'Arbeitslosenquote Männer aktuell' = ```
 			VAR _c = [Land Code]
@@ -770,7 +770,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: 4b0e125c-9c59-4b5d-b024-0528212cd70c
+		lineageTag: 9b17b256-7642-44f5-9e6d-775950edfc09
 
 	measure 'Arbeitslosenquote Männer aktuell DE' = ```
 			VAR _c = [Land Code]
@@ -779,20 +779,20 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: bd9af065-732b-4057-af01-6b845835efd8
+		lineageTag: 557d44a8-7579-4d48-a5f5-13b3fe58cd7a
 
 	measure 'Arbeitslosenquote Männer Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "unemployment_rate", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Arbeitslosenquote Männer aktuell DE], "0.0" )
 		displayFolder: Frauen & Männer
-		lineageTag: 78cbcf32-cb7b-4bd5-8a78-151f3fa11035
+		lineageTag: 3c712563-ebcf-4cfe-afc2-d4d171f62c9f
 
 	measure 'Lebenserwartung Vorsprung Frauen' = [Lebenserwartung Frauen aktuell] - [Lebenserwartung Männer aktuell]
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: ee4e6268-97fa-408b-8d8a-42ded6e7a444
+		lineageTag: 95f92c55-b26e-4eb4-8c1a-d5a09bf22f50
 
 	measure 'Lebenserwartung Vorsprung Frauen Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  DE " & FORMAT ( [Lebenserwartung Frauen aktuell DE] - [Lebenserwartung Männer aktuell DE], "0.0" ) & " Jahre"
 		displayFolder: Frauen & Männer
-		lineageTag: 957a7c09-d571-487a-a3a6-129281456854
+		lineageTag: ccca05ef-6ea9-4289-ba03-5f8d7aa308fe
 
 	measure 'Frauenanteil' = ```
 			VAR _c = [Land Code]
@@ -803,11 +803,11 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: eb4b5e8d-079a-4654-bb75-5ee6802442eb
+		lineageTag: e2beabb4-e420-43fc-92e2-61e134510bc4
 
 	measure 'Frauenanteil Info' = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "population", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) ) & "  ·  " & FORMAT ( DIVIDE ( [Frauenanteil], 100 - [Frauenanteil] ) * 100, "0" ) & " Frauen je 100 Männer"
 		displayFolder: Frauen & Männer
-		lineageTag: 764a6e2b-ef1d-4ec9-82d0-95b8719fa055
+		lineageTag: a954ef61-fcc4-4b19-af7c-fbb9c4a151ec
 
 	measure 'Lebenserwartung Vorsprung Frauen (Länder)' = ```
 			VAR _j = CALCULATE ( MAX ( gender_kpi[year] ), gender_kpi[kpi_key] = "life_expectancy", REMOVEFILTERS ( gender_kpi ), REMOVEFILTERS ( dim_state ), REMOVEFILTERS ( dim_year ) )
@@ -817,7 +817,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Frauen & Männer
-		lineageTag: df2b63f2-33b7-4ec5-8400-ead4beadcab7
+		lineageTag: 891906e7-0ba1-4723-881c-1b9be83d598d
 
 	measure 'Pyramide Frauen' = ```
 			VAR _c = [Land Code]
@@ -826,7 +826,7 @@ table Kennzahlen
 			```
 		formatString: 0.0;0.0
 		displayFolder: Frauen & Männer
-		lineageTag: f712e890-a2c2-446e-bd2d-5356d9f85412
+		lineageTag: e5b80fdf-75f2-48e9-ad4b-1276e951f506
 
 	measure 'Pyramide Männer' = ```
 			VAR _c = [Land Code]
@@ -835,22 +835,22 @@ table Kennzahlen
 			```
 		formatString: 0.0;0.0
 		displayFolder: Frauen & Männer
-		lineageTag: ca1a7d62-fb23-4a4e-a03e-c6464c9f3777
+		lineageTag: 6a65696b-413c-470d-9431-1c759cb0d838
 
 	measure 'Titel Pyramide' = ```
 			VAR _j = CALCULATE ( MAX ( age_sex_distribution[year] ), REMOVEFILTERS ( age_sex_distribution ) )
 			RETURN "Alterspyramide " & [Land Kurz] & " " & _j & " (% der Bevölkerung)"
 			```
 		displayFolder: Titel
-		lineageTag: e672c787-819a-4df1-92de-bb2745619110
+		lineageTag: 3201e1bb-bdde-4946-836f-8338b637474b
 
 	measure 'Titel LE Geschlecht' = "Lebenserwartung (Jahre) · " & [Land Kurz]
 		displayFolder: Titel
-		lineageTag: 62ceea9b-a5b1-4c43-81b7-0c569fa66408
+		lineageTag: 72d18842-bf7e-4b5f-9d0b-f54bed28d510
 
 	measure 'Titel ALQ Geschlecht' = "Arbeitslosenquote (%) · " & [Land Kurz]
 		displayFolder: Titel
-		lineageTag: 2d16cfd9-8ede-4e1b-aec7-b9fab932bb23
+		lineageTag: a446c63b-a6e3-4d25-a406-25d69897454e
 
 	measure 'Erwerbstätigenquote Auswahl Land' = ```
 			VAR _c = [Land Code]
@@ -865,7 +865,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 16fc79ca-5a9e-400d-a8f8-2e2f49328491
+		lineageTag: 05086630-ccea-4868-86d8-f3da1b17a7ea
 
 	measure 'Erwerbstätigenquote Auswahl DE' = ```
 			VAR _c = [Land Code]
@@ -880,7 +880,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 47786d6f-54dd-4e8c-9034-950f73be56c8
+		lineageTag: ce3a3395-f138-4ef2-8da1-9a296e11a93c
 
 	measure 'Erwerbstätigenquote Auswahl (Länder)' = ```
 			IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
@@ -894,7 +894,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 0703ea90-0852-4e47-9e99-c0ede294e1ca
+		lineageTag: a580f6e7-5a64-42bf-af89-2f0ad2d93aa9
 
 	measure 'Erwerbstätigenquote Frauen Land' = ```
 			VAR _c = [Land Code]
@@ -909,7 +909,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 299a24c3-79b0-4f92-9684-c0accdd39223
+		lineageTag: 98347a26-e0e0-4e90-91df-eeafb3e3cee1
 
 	measure 'Erwerbstätigenquote Männer Land' = ```
 			VAR _c = [Land Code]
@@ -924,21 +924,21 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 71127b16-9246-4e6d-8650-06730043f019
+		lineageTag: c5cd745b-0731-4aae-940c-247521cca61d
 
 	measure 'Kachel AM Erwerbstätigenquote' = ```
 			VAR _v = [Erwerbstätigenquote Auswahl Land]
 			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "0.0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: e751edf0-1f25-4bd6-8822-7b95f936e11d
+		lineageTag: 1dc746d5-a98f-41d7-9daf-7f3ff2bd42ce
 
 	measure 'Kachel AM Erwerbstätigenquote Info' = ```
 			VAR _d = [Erwerbstätigenquote Auswahl DE]
 			RETURN [AM Jahr] & "  ·  DE " & IF ( ISBLANK ( _d ), "n. v.", FORMAT ( _d, "0.0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: 39144c15-8bbb-42cc-ad41-30566e20215f
+		lineageTag: 8f74e7f6-90fb-4f78-8a36-522e68835334
 
 	measure 'Erwerbsquote Auswahl Land' = ```
 			VAR _c = [Land Code]
@@ -953,7 +953,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 02cf68ae-bc59-4fed-8069-bed2a83e1fff
+		lineageTag: 2071c4fd-f2db-4560-9dd6-1b567a14fcea
 
 	measure 'Erwerbsquote Auswahl DE' = ```
 			VAR _c = [Land Code]
@@ -968,7 +968,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 5f1afd1f-7ab4-4975-9a7c-5dcc10cb39d9
+		lineageTag: cb863ef0-0828-41b4-9bf1-8fa582839bc2
 
 	measure 'Erwerbsquote Auswahl (Länder)' = ```
 			IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
@@ -982,7 +982,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 278894bd-4e7f-4950-a227-ae4dea02d4eb
+		lineageTag: ed8b1fe5-4927-45c5-b18d-24e9fc2c0b79
 
 	measure 'Erwerbsquote Frauen Land' = ```
 			VAR _c = [Land Code]
@@ -997,7 +997,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 7deab9e7-a0f3-40b6-9678-461e86e35ba1
+		lineageTag: 56b44f71-0a7b-4e04-9014-9a0fea2d5ba9
 
 	measure 'Erwerbsquote Männer Land' = ```
 			VAR _c = [Land Code]
@@ -1012,21 +1012,21 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 00505d28-a036-403c-b3ac-3bf6b20bc800
+		lineageTag: 4930e795-0fa8-4d5f-9575-bdd8b1158a13
 
 	measure 'Kachel AM Erwerbsquote' = ```
 			VAR _v = [Erwerbsquote Auswahl Land]
 			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "0.0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: 3b246dd6-c056-4934-bd99-53cc6ae76376
+		lineageTag: c95c87ec-92eb-4f25-a22d-6e29a97a1f0a
 
 	measure 'Kachel AM Erwerbsquote Info' = ```
 			VAR _d = [Erwerbsquote Auswahl DE]
 			RETURN [AM Jahr] & "  ·  DE " & IF ( ISBLANK ( _d ), "n. v.", FORMAT ( _d, "0.0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: f881901c-2ca7-4cd1-9825-aeafd576664e
+		lineageTag: ff393142-5d45-40ea-a1f0-67e51b4aefe6
 
 	measure 'Erwerbslosenquote Auswahl Land' = ```
 			VAR _c = [Land Code]
@@ -1041,7 +1041,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: dce04259-5aef-4d98-ae4f-fbcd16d9a687
+		lineageTag: e57b6732-b560-437f-a360-d322df623d96
 
 	measure 'Erwerbslosenquote Auswahl DE' = ```
 			VAR _c = [Land Code]
@@ -1056,7 +1056,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 75d0fb69-e7bb-4bdd-8c4e-9e5abfcfb871
+		lineageTag: c12f4eaa-33a5-42d3-9436-42a45025300b
 
 	measure 'Erwerbslosenquote Auswahl (Länder)' = ```
 			IF ( SELECTEDVALUE ( dim_state[state_code] ) = "DG", BLANK (), VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
@@ -1070,7 +1070,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 5683d52c-c0d9-4960-94eb-806562e4e3fb
+		lineageTag: 90474a90-08a2-4ea8-bb94-d132bfcd84c9
 
 	measure 'Erwerbslosenquote Frauen Land' = ```
 			VAR _c = [Land Code]
@@ -1085,7 +1085,7 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 8842c31d-bfda-4dc0-8bde-dd1ed48dd9de
+		lineageTag: 7a55d379-13f6-4bd2-b86d-83c531328732
 
 	measure 'Erwerbslosenquote Männer Land' = ```
 			VAR _c = [Land Code]
@@ -1100,21 +1100,21 @@ table Kennzahlen
 			```
 		formatString: 0.0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 6db48701-9279-48e9-8572-91632efa9b8b
+		lineageTag: 75afcdfa-e93b-409d-a491-248fd0c15553
 
 	measure 'Kachel AM Erwerbslosenquote' = ```
 			VAR _v = [Erwerbslosenquote Auswahl Land]
 			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "0.0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: 354a7c8b-a109-4a17-8f81-f2da3ef13352
+		lineageTag: 125c2d0c-c4d7-4852-82d6-78f05ae0e5e1
 
 	measure 'Kachel AM Erwerbslosenquote Info' = ```
 			VAR _d = [Erwerbslosenquote Auswahl DE]
 			RETURN [AM Jahr] & "  ·  DE " & IF ( ISBLANK ( _d ), "n. v.", FORMAT ( _d, "0.0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: 57ea0d96-172d-49bb-957f-7a5eff02d395
+		lineageTag: 448d0d68-35df-4864-b3ea-7a66a64b2186
 
 	measure 'Erwerbstätige Auswahl Land' = ```
 			VAR _c = [Land Code]
@@ -1129,14 +1129,14 @@ table Kennzahlen
 			```
 		formatString: #,0
 		displayFolder: Arbeitsmarkt
-		lineageTag: d5891978-15c3-4b29-a597-c2ddfad5e6ac
+		lineageTag: 24f6979c-0453-43a0-9b3b-02a7b46a1d1a
 
 	measure 'Kachel AM Erwerbstätige' = ```
 			VAR _v = [Erwerbstätige Auswahl Land]
 			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "#,0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: f2d313bd-ff53-4794-8b8f-21f6c1e91dbd
+		lineageTag: d33ead69-d880-4767-bc30-15c71ebccb7d
 
 	measure 'Erwerbslose Auswahl Land' = ```
 			VAR _c = [Land Code]
@@ -1151,14 +1151,14 @@ table Kennzahlen
 			```
 		formatString: #,0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 801a85ab-e8f7-4a1b-95a1-e6d1d2143ce2
+		lineageTag: d98fe6bc-a7d4-42a5-8f85-0a4ba9c78abf
 
 	measure 'Kachel AM Erwerbslose' = ```
 			VAR _v = [Erwerbslose Auswahl Land]
 			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "#,0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: 8f5b92b9-7c1d-491e-a441-477af8abc4b5
+		lineageTag: bbb14bbe-0427-4484-b43d-be1be7135df6
 
 	measure 'Bevölkerung Auswahl Land' = ```
 			VAR _c = [Land Code]
@@ -1173,19 +1173,19 @@ table Kennzahlen
 			```
 		formatString: #,0
 		displayFolder: Arbeitsmarkt
-		lineageTag: 639f49ce-eb6f-4bae-9d9e-5f6a87a8168f
+		lineageTag: b8eecd84-4eaf-4791-affb-a6fb631ffadb
 
 	measure 'Kachel AM Bevölkerung' = ```
 			VAR _v = [Bevölkerung Auswahl Land]
 			RETURN IF ( ISBLANK ( _v ), "n. v.", FORMAT ( _v, "#,0" ) )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: 5b75cd02-c9c8-40c7-bf01-ed1b23738d59
+		lineageTag: 4166e961-9526-4a5b-843a-19f61350e57f
 
 	measure 'AM Jahr' = CALCULATE ( MAX ( labour_sex_age[year] ), REMOVEFILTERS () )
 		formatString: 0
 		displayFolder: Arbeitsmarkt
-		lineageTag: c0a258bc-147b-4023-b316-ea9534c489b2
+		lineageTag: f3bc9c82-0a78-4271-8364-f312e2c3181f
 
 	measure 'AM Gruppe' = ```
 			VAR _s = SELECTEDVALUE ( auswahl_geschlecht[Code], "Alle" )
@@ -1197,74 +1197,74 @@ table Kennzahlen
 			    IF ( _s = "Alle", "Frauen und Männer", _s ) & ", " & _lo & IF ( _hi = 99, " Jahre und älter", "–" & _hi & " Jahre" )
 			```
 		displayFolder: Arbeitsmarkt
-		lineageTag: 5ebe3459-e760-4900-8285-b0d918cd2cff
+		lineageTag: a6dc7499-f9b6-4c6f-a3f6-b1b646c4014c
 
 	measure 'Kachel AM Bevölkerung Info' = [AM Jahr] & "  ·  " & [AM Gruppe]
 		displayFolder: Arbeitsmarkt
-		lineageTag: 69ef5adb-993c-4c21-ba5c-612727b0744c
+		lineageTag: 95232111-f5db-4dae-bcc0-b27a2b66cce7
 
 	measure 'Kachel AM Erwerbstätige Info' = [AM Jahr] & "  ·  Erwerbslose: " & [Kachel AM Erwerbslose]
 		displayFolder: Arbeitsmarkt
-		lineageTag: ed577083-a48a-4eb9-bd06-469a1a3e90d7
+		lineageTag: 80d9e1ef-f76b-496a-82b3-87ababada839
 
 	measure 'AM Auswahl Text' = [Land Name] & "  ·  " & [AM Gruppe] & "  ·  Mikrozensus " & [AM Jahr]
 		displayFolder: Arbeitsmarkt
-		lineageTag: 001766e1-ebd9-4c48-9cb7-eebf956018e5
+		lineageTag: fc00aedd-8e60-4d58-9f03-afe0612c7ea1
 
 	measure 'Titel AM Erwerbstätigenquote' = "Erwerbstätigenquote (%) · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: 5942df9b-0778-463e-987a-82a288b62eda
+		lineageTag: 45bc9594-477a-4e30-8ac8-61f42b95c391
 
 	measure 'Titel AM Erwerbsquote' = "Erwerbsquote (%) · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: 9de8e91b-2ea1-483a-bb33-7e679979e1da
+		lineageTag: c4bdfb9d-7ae0-42eb-9d0a-4c25956188fa
 
 	measure 'Titel AM Erwerbslosenquote' = "Erwerbslosenquote (%) · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: d777870a-baa9-4752-a027-6b9135672edf
+		lineageTag: 04627c71-db05-4ebf-9bab-ecc1ae6fe98b
 
 	measure 'Titel AM Altersprofil' = "Erwerbstätigenquote nach Alter (%) · " & [Land Kurz] & " " & [AM Jahr]
 		displayFolder: Titel
-		lineageTag: 5d3cf8fc-6e63-48ed-b498-b6914d8e6348
+		lineageTag: 1852a4ed-8968-4a8e-8dc8-3572bfc0d8de
 
 	measure 'Titel AM Ranking' = "Erwerbstätigenquote (%) der Auswahl · alle Länder · " & [AM Jahr]
 		displayFolder: Titel
-		lineageTag: 9b163784-376b-4677-83e1-fb3b9c4a3409
+		lineageTag: 6aacea0e-07a4-402d-a943-87d172aff8c1
 
 	measure 'Achse Jahr Ende' = CALCULATE ( MAX ( kpi_state_year[year] ), REMOVEFILTERS () )
 		formatString: 0
 		displayFolder: Formatierung
-		lineageTag: 84b21dd9-7405-4345-9c9d-45d572ea25e1
+		lineageTag: 83913a3c-d867-45da-8de3-72e518e5ca64
 
 	measure 'Datenstand' = "Datenstand: " & FORMAT ( MAX ( kpi_state_year[loaded_at] ), "DD.MM.YYYY HH:mm" ) & "   ·   Quelle: Statistisches Bundesamt (Destatis), GENESIS-Online · Datenlizenz dl-de/by-2-0"
 		displayFolder: Info
-		lineageTag: b4df90d3-2ca5-41cb-aad2-33d1bf186479
+		lineageTag: acc7b0cf-1f67-4d6e-9d4d-bc220692c688
 
 	measure 'Titel Durchschnittsalter' = "Durchschnittsalter (Jahre) · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: 8436a0da-5646-4b8b-9d7d-11351b323f82
+		lineageTag: e9407f10-f5d4-45f7-8002-7d4ab245e029
 
 	measure 'Titel Wanderungssaldo je 1.000 EW' = "Wanderungssaldo je 1.000 EW · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: 7be38d62-99fe-4049-9f1f-8fc55a1c5fd4
+		lineageTag: 6a568941-95da-4827-ab71-7c0b17dd4ea7
 
 	measure 'Titel BIP je Einwohner' = "BIP je Einwohner (€) · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: 61142398-f23d-421f-b199-cc386c3cba66
+		lineageTag: 7dbbd346-9190-4ae4-b74a-2f37f4aafaec
 
 	measure 'Titel Arbeitslosenquote' = "Arbeitslosenquote (%) · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: 7e60de68-d445-4f15-ba31-3b56590d57d7
+		lineageTag: 5d526b5c-aadf-46f3-9007-8575ccfeefcc
 
 	measure 'Titel Inflationsrate' = "Inflationsrate (%) · " & [Land Kurz] & " vs. Deutschland"
 		displayFolder: Titel
-		lineageTag: ccb44800-3abd-4037-9173-9cd2260d9356
+		lineageTag: a37dfb00-74dc-43f5-ad5d-354cfbbfc08a
 
 	column Hilfsspalte
 		dataType: int64
 		formatString: 0
 		isHidden
-		lineageTag: 314ff354-0e87-44ee-a37d-bc8ab95990e7
+		lineageTag: 56a98468-db07-4b64-b9d6-b7c5608ae1bb
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Hilfsspalte]

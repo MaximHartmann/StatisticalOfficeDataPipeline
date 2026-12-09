@@ -7,7 +7,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "BW_Statistik_Dark.json",
+      "name": "Statistik_Graphit.json",
       "reportVersionAtImport": "5.70",
       "type": "RegisteredResources"
     }
@@ -30,8 +30,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "BW_Statistik_Dark.json",
-          "path": "BW_Statistik_Dark.json",
+          "name": "Statistik_Graphit.json",
+          "path": "Statistik_Graphit.json",
           "type": "CustomTheme"
         }
       ]

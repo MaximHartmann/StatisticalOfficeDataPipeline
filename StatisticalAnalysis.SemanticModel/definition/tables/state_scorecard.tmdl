@@ -1,9 +1,9 @@
 table state_scorecard
-	lineageTag: 5d96238c-1968-4831-a8a9-0aca9cc32172
+	lineageTag: b9c30e29-8738-4390-8caa-65c865f8f8e1
 
 	column state_code
 		dataType: string
-		lineageTag: 75c436ed-7bb6-483c-a8e1-b38b78724cf4
+		lineageTag: b6303c5e-43d0-4b77-b2f2-b44628b25e9b
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -11,7 +11,7 @@ table state_scorecard
 
 	column state_name
 		dataType: string
-		lineageTag: a2a4d10e-2407-4c4b-8b64-21691b4e9be0
+		lineageTag: dcb7b35c-f29b-43fe-b5df-61601a57c17c
 		summarizeBy: none
 		sourceColumn: state_name
 
@@ -20,7 +20,7 @@ table state_scorecard
 	column sort_order
 		dataType: int64
 		formatString: 0
-		lineageTag: 59c638b0-5819-48c0-b9dc-f9fd4add8982
+		lineageTag: e96223bc-ef0e-421f-b36c-cfbc5e7eac3c
 		summarizeBy: none
 		sourceColumn: sort_order
 		isHidden
@@ -29,7 +29,7 @@ table state_scorecard
 
 	column category
 		dataType: string
-		lineageTag: c29c7c4d-f251-4667-8b82-007f8996c9d3
+		lineageTag: ec07fe8b-c7a3-4339-b443-47913e461149
 		summarizeBy: none
 		sourceColumn: category
 
@@ -37,7 +37,7 @@ table state_scorecard
 
 	column kpi_key
 		dataType: string
-		lineageTag: a85ab250-b13d-4818-b06d-83959aacb573
+		lineageTag: 64922e60-2912-43a5-bbf0-de3fa8fe5a06
 		summarizeBy: none
 		sourceColumn: kpi_key
 
@@ -45,7 +45,7 @@ table state_scorecard
 
 	column kpi_label
 		dataType: string
-		lineageTag: 5ab3be67-21cf-429b-b859-4d10fa41ae36
+		lineageTag: 04f8a472-f9d3-4d09-a805-f8e15d27ca48
 		summarizeBy: none
 		sourceColumn: kpi_label
 
@@ -53,7 +53,7 @@ table state_scorecard
 
 	column unit
 		dataType: string
-		lineageTag: 56d76cc0-c274-4c47-a71b-29c05e6a9f00
+		lineageTag: 26900136-1a17-4a4e-8312-b3442002ce17
 		summarizeBy: none
 		sourceColumn: unit
 
@@ -61,7 +61,7 @@ table state_scorecard
 
 	column format_string
 		dataType: string
-		lineageTag: e131dbf8-6278-470a-8fd4-b8088dd67ab1
+		lineageTag: 8a9ae4b4-ac23-47b9-bc53-fbffc6c55935
 		summarizeBy: none
 		sourceColumn: format_string
 
@@ -69,7 +69,7 @@ table state_scorecard
 
 	column higher_is_better
 		dataType: boolean
-		lineageTag: bb0cc1a5-5234-4c37-893f-369f0af23f1f
+		lineageTag: 863fc389-d6bd-4277-80c7-c9a9afab96a0
 		summarizeBy: none
 		sourceColumn: higher_is_better
 
@@ -78,7 +78,7 @@ table state_scorecard
 	column latest_year
 		dataType: int64
 		formatString: 0
-		lineageTag: 7946a763-60c4-4093-83a0-11f126da3273
+		lineageTag: bf610b07-91be-4066-ba50-413be2785971
 		summarizeBy: none
 		sourceColumn: latest_year
 
@@ -87,7 +87,7 @@ table state_scorecard
 	column state_value
 		dataType: double
 		formatString: #,0.00
-		lineageTag: dd525a74-c310-4c7e-b74f-2696ff97dbe0
+		lineageTag: a6469529-e096-47e8-96ac-c8d1d86a0ec6
 		summarizeBy: none
 		sourceColumn: state_value
 
@@ -96,7 +96,7 @@ table state_scorecard
 	column germany_value
 		dataType: double
 		formatString: #,0.0
-		lineageTag: 5358b314-031a-469c-8289-523c56bea85f
+		lineageTag: 3e0a7c6d-9e98-4c76-bbb3-e7fba520d10b
 		summarizeBy: none
 		sourceColumn: germany_value
 
@@ -105,7 +105,7 @@ table state_scorecard
 	column diff_to_germany
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 60977f07-b633-4833-a2f1-9826dceeacf1
+		lineageTag: c4b8a17f-b9d7-4f80-949a-3bd65752cadf
 		summarizeBy: none
 		sourceColumn: diff_to_germany
 
@@ -114,7 +114,7 @@ table state_scorecard
 	column index_germany_100
 		dataType: double
 		formatString: #,0.00
-		lineageTag: d7b79354-00bd-47fd-bec3-58396b963828
+		lineageTag: 32f33dc6-4b6f-4224-8e98-0f0b7495c142
 		summarizeBy: none
 		sourceColumn: index_germany_100
 
@@ -123,7 +123,7 @@ table state_scorecard
 	column rank_among_states
 		dataType: int64
 		formatString: 0
-		lineageTag: e925e9e1-4088-4459-802e-af63aee7aa27
+		lineageTag: e66ddd49-8042-4573-98e5-63c1a62d0322
 		summarizeBy: none
 		sourceColumn: rank_among_states
 
@@ -132,7 +132,7 @@ table state_scorecard
 	column value_5y_ago
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 4897659c-39b9-44a3-a68e-c73941b9b2b2
+		lineageTag: 41afb6ff-9d63-489f-9779-bd1e5ae10f15
 		summarizeBy: none
 		sourceColumn: value_5y_ago
 
@@ -141,7 +141,7 @@ table state_scorecard
 	column change_5y
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 39c4c76b-7a90-4493-82f9-e4f937f0ce58
+		lineageTag: 3e6fdbb3-4b3d-4a4a-89d6-d3320c7b647c
 		summarizeBy: none
 		sourceColumn: change_5y
 
@@ -150,7 +150,7 @@ table state_scorecard
 	column value_10y_ago
 		dataType: double
 		formatString: #,0.00
-		lineageTag: dcc8efcb-dcfd-4fcb-9474-7f10d9408067
+		lineageTag: 5c1a483c-fe9f-45d1-bffc-bcef7f2460f0
 		summarizeBy: none
 		sourceColumn: value_10y_ago
 
@@ -159,7 +159,7 @@ table state_scorecard
 	column change_10y
 		dataType: double
 		formatString: #,0.00
-		lineageTag: 42e77c11-b57c-42ba-98d0-3897c7717711
+		lineageTag: e6dc3053-1cf7-4200-8551-d553ab9b3138
 		summarizeBy: none
 		sourceColumn: change_10y
 

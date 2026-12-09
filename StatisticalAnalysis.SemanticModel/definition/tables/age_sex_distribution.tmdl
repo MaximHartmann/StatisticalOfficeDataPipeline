@@ -1,9 +1,9 @@
 table age_sex_distribution
-	lineageTag: 373e5ad5-9418-44ce-8e6d-2d16e0b0b206
+	lineageTag: 2dc8e211-fb6b-44ca-a280-e58044954e4a
 
 	column state_code
 		dataType: string
-		lineageTag: cfd1e13d-34ec-4653-bb64-da895872b18e
+		lineageTag: 369dbdd7-51a9-434a-9a0d-8eb09b42731c
 		summarizeBy: none
 		sourceColumn: state_code
 
@@ -11,7 +11,7 @@ table age_sex_distribution
 
 	column year
 		dataType: int64
-		lineageTag: 5210575b-deec-4a45-9df1-77cbc9004adf
+		lineageTag: 26bf2459-dae9-44c8-90c9-b2f904789a9d
 		summarizeBy: none
 		sourceColumn: year
 
@@ -19,7 +19,7 @@ table age_sex_distribution
 
 	column age_group_5y
 		dataType: string
-		lineageTag: cb9db741-e022-4f55-a753-76860c863dd2
+		lineageTag: 1ea46b19-ddef-4fc9-a68d-021c69670bd0
 		summarizeBy: none
 		sourceColumn: age_group_5y
 
@@ -27,7 +27,7 @@ table age_sex_distribution
 
 	column sex
 		dataType: string
-		lineageTag: 30a3cd8b-0bd5-4bae-bc8e-6f77a3b23635
+		lineageTag: eb74013c-055a-4995-99d0-c6a852a03da4
 		summarizeBy: none
 		sourceColumn: sex
 
@@ -36,7 +36,7 @@ table age_sex_distribution
 	column population
 		dataType: double
 		formatString: #,0
-		lineageTag: f119e923-88c0-4dcc-b0d3-60ecd4693555
+		lineageTag: 278a7d6a-42ef-402b-880c-2f04370667e3
 		summarizeBy: none
 		sourceColumn: population
 
@@ -45,7 +45,7 @@ table age_sex_distribution
 	column share_pct
 		dataType: double
 		formatString: 0.00
-		lineageTag: d43dbd03-88ac-461f-a2c4-883aaacebda9
+		lineageTag: 7fcd30ae-778a-4b3d-8a07-d85d1611552c
 		summarizeBy: none
 		sourceColumn: share_pct
 
@@ -53,7 +53,7 @@ table age_sex_distribution
 
 	column sex_label
 		dataType: string
-		lineageTag: 73fb7e03-0074-44f0-adb7-6f67003217db
+		lineageTag: 1cc7cdc4-5bf7-42b0-b04e-258cfd947d10
 		summarizeBy: none
 		sourceColumn: sex_label
 
@@ -61,7 +61,7 @@ table age_sex_distribution
 
 	column state_name
 		dataType: string
-		lineageTag: bb895064-fb12-48dc-abd9-da4e2c6a43c3
+		lineageTag: 69944ac7-7c0b-40c5-9d58-acb030be5e41
 		summarizeBy: none
 		sourceColumn: state_name
 
