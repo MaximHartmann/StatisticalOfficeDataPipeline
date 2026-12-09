@@ -18,6 +18,7 @@ powerbi_generator/
   validate_pbir.py              prüft die Berichtsdateien gegen die PBIR-JSON-Schemas
   check_tmdl.ps1                prüft das TMDL-Modell (Tabellen, Beziehungen, Measures)
 StatisticalAnalysis.pbip        in Power BI Desktop öffnen
+StatisticalAnalysis.pbix        dasselbe als einzelne Datei inkl. Daten (Stand 09.12.2026), ohne Databricks-Zugang nutzbar
 ```
 
 ## Berichtsseiten
